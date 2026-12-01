@@ -1,350 +1,148 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T20:00:21+00:00",
+  "generatedAt": "2026-12-01T12:00:00Z",
   "title": "Design System: Dra. Pamela J. Fernandez",
   "extensions": {
     "colorMeta": {
-      "papel": {
-        "role": "neutral",
-        "displayName": "Papel",
-        "canonical": "oklch(94.9% 0.008 61.5)",
-        "tonalRamp": [
-          "#0c0b0a",
-          "#262322",
-          "#423f3d",
-          "#615d5a",
-          "#837f7c",
-          "#a7a4a1",
-          "#cdcac7",
-          "#f0eeec"
-        ]
-      },
-      "lamina": {
-        "role": "neutral",
-        "displayName": "Lámina",
-        "canonical": "oklch(91.5% 0.014 60.6)",
-        "tonalRamp": [
-          "#0d0b08",
-          "#272320",
-          "#443f3a",
-          "#635c57",
-          "#867f79",
-          "#aaa39e",
-          "#cfc9c5",
-          "#f2edea"
-        ]
-      },
-      "arena": {
-        "role": "neutral",
-        "displayName": "Arena",
-        "canonical": "oklch(82.9% 0.044 67.2)",
-        "tonalRamp": [
-          "#110903",
-          "#2d2115",
-          "#4c3c2c",
-          "#6d5945",
-          "#917c66",
-          "#b4a18e",
-          "#d7c7b8",
-          "#f9ece0"
-        ]
-      },
-      "trama-clara": {
-        "role": "neutral",
-        "displayName": "Trama clara",
-        "canonical": "oklch(66.2% 0.057 64.7)",
-        "tonalRamp": [
-          "#130801",
-          "#302010",
-          "#503b26",
-          "#72583e",
-          "#977a5e",
-          "#b99f88",
-          "#dcc6b3",
-          "#fcebdb"
-        ]
-      },
-      "trama": {
-        "role": "neutral",
-        "displayName": "Trama",
-        "canonical": "oklch(53.8% 0.057 63.2)",
-        "tonalRamp": [
-          "#130801",
-          "#302011",
-          "#503b27",
-          "#73573f",
-          "#987a5f",
-          "#b99f88",
-          "#dcc6b3",
-          "#fdebdc"
-        ]
-      },
-      "tinta": {
-        "role": "primary",
-        "displayName": "Tinta",
-        "canonical": "oklch(37.6% 0.046 63.1)",
-        "tonalRamp": [
-          "#120903",
-          "#2e2115",
-          "#4d3c2c",
-          "#6f5945",
-          "#937b66",
-          "#b6a08e",
-          "#d9c7b8",
-          "#faecdf"
-        ]
-      },
-      "tinta-2": {
-        "role": "neutral",
-        "displayName": "Tinta secundaria",
-        "canonical": "oklch(46.7% 0.046 58.9)",
-        "tonalRamp": [
-          "#120903",
-          "#2f2116",
-          "#4e3b2d",
-          "#705846",
-          "#947a67",
-          "#b7a08f",
-          "#dac6b8",
-          "#fbebe0"
-        ]
-      },
-      "tinta-honda": {
-        "role": "primary",
-        "displayName": "Tinta honda",
-        "canonical": "oklch(31.4% 0.037 62.4)",
-        "tonalRamp": [
-          "#110904",
-          "#2c2218",
-          "#4b3d30",
-          "#6c5a4a",
-          "#907c6b",
-          "#b2a192",
-          "#d6c8bb",
-          "#f8ece2"
-        ]
-      }
+      "tinta": { "role": "primary", "displayName": "Tinta", "canonical": "#533c27", "tonalRamp": ["#21170e", "#33241a", "#453222", "#533c27", "#6e5440", "#8f7660", "#b9a594", "#e6dcd3"] },
+      "trama": { "role": "secondary", "displayName": "Trama", "canonical": "#86674b", "tonalRamp": ["#2e2218", "#463424", "#5f4733", "#735740", "#86674b", "#a2876d", "#c5b09b", "#ebe1d7"] },
+      "papel": { "role": "neutral", "displayName": "Papel", "canonical": "#f2ede9", "tonalRamp": ["#2b2724", "#4a443f", "#6d655f", "#948b84", "#bab1aa", "#d9d1cb", "#eae4df", "#f2ede9"] },
+      "lamina": { "role": "neutral", "displayName": "Lámina", "canonical": "#eae1da", "tonalRamp": ["#2c251f", "#4b4038", "#6e6055", "#958476", "#bba99b", "#d6c8bd", "#eae1da", "#f6f1ed"] },
+      "arena": { "role": "neutral", "displayName": "Arena", "canonical": "#dbc2a9", "tonalRamp": ["#2f2418", "#4f3d2b", "#725a42", "#987c5f", "#bb9e80", "#dbc2a9", "#ebddce", "#f7f0e9"] },
+      "tinta-2": { "role": "neutral", "displayName": "Tinta secundaria", "canonical": "#6e5440", "tonalRamp": ["#251b13", "#3a2b1f", "#53402f", "#6e5440", "#8a705b", "#a99280", "#cdbdb0", "#eee6df"] }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Solo el nombre de la doctora en el h1."
-      },
-      "subtitle": {
-        "displayName": "Subtítulo",
-        "purpose": "Especialidad y zona dentro del h1, en tinta secundaria."
-      },
-      "headline": {
-        "displayName": "Título de sección",
-        "purpose": "h2 de cada sección; 2.25rem en celular, 3.75rem en escritorio."
-      },
-      "headline-closing": {
-        "displayName": "Título de cierre",
-        "purpose": "h2 de la sección de tinta; 3rem a 4.5rem."
-      },
-      "title": {
-        "displayName": "Título de especialidad",
-        "purpose": "h3 junto a cada lámina; 1.875rem a 2.75rem."
-      },
-      "lead": {
-        "displayName": "Bajada",
-        "purpose": "Bajadas de sección y del héroe, máximo ~34rem."
-      },
-      "body": {
-        "displayName": "Texto",
-        "purpose": "Texto corrido y respuestas, máximo 62ch."
-      },
-      "nav": {
-        "displayName": "Navegación",
-        "purpose": "Enlaces del header."
-      },
-      "label": {
-        "displayName": "Pie de lámina",
-        "purpose": "Versalitas de pies de lámina y encabezados de columna; nunca antetítulo."
-      }
+      "display": { "displayName": "Display", "purpose": "h1 de cada página; 2.5rem en celular a 3.75rem en escritorio." },
+      "subtitle": { "displayName": "Subtítulo", "purpose": "Especialidad y zona debajo del nombre, en Tinta secundaria, dentro del h1." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección centrados; 1.875rem a 3rem." },
+      "title": { "displayName": "Title", "purpose": "Títulos de tarjeta; 1.25rem a 1.5rem." },
+      "body": { "displayName": "Body", "purpose": "Bajadas y párrafos; respuestas limitadas a 62ch." },
+      "label": { "displayName": "Label", "purpose": "Etiquetas de datos, chips y encabezados chicos; minúscula natural." },
+      "button": { "displayName": "Button", "purpose": "Texto del botón primario." }
     },
-    "shadows": [],
+    "shadows": [
+      { "name": "card", "value": "0 18px 40px -28px rgb(83 60 39 / 0.35)", "purpose": "Toda tarjeta de contenido." },
+      { "name": "panel", "value": "0 1px 0 rgb(255 255 255 / 0.6) inset, 0 24px 50px -30px rgb(83 60 39 / 0.45)", "purpose": "Panel de datos clave flotante, con filo de luz arriba." },
+      { "name": "button", "value": "0 12px 24px -16px rgb(83 60 39 / 0.8)", "purpose": "Botón primario." },
+      { "name": "header-scrolled", "value": "0 8px 24px -20px rgb(83 60 39 / 0.6)", "purpose": "Header fijo después de bajar 8px." },
+      { "name": "floating-bar", "value": "0 -10px 24px -18px rgb(83 60 39 / 0.5)", "purpose": "Barra de turno inferior en celular." }
+    ],
     "motion": [
-      {
-        "name": "ease-out-expo",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Curva de todo movimiento: guías, láminas, header, menú, barra flotante."
-      },
-      {
-        "name": "guide-draw",
-        "value": "clip-path inset 100%→0 desde la izquierda, 1.1s, demora 0.35s",
-        "purpose": "Único momento autorado: líneas guía de la Lámina I."
-      },
-      {
-        "name": "guide-dot",
-        "value": "scale 0→1, 0.5s, demora 1.1s",
-        "purpose": "Punto de la línea guía, después del trazo."
-      },
-      {
-        "name": "plate-in",
-        "value": "clip-path inset 0 0 12% 0 + translateY(12px)→none, 0.9s",
-        "purpose": "Entrada de la Lámina I."
-      },
-      {
-        "name": "etch-reveal",
-        "value": "clip-path inset 0 0 100% 0→0, 1.2s al entrar en pantalla",
-        "purpose": "Trazado de los grabados de las láminas II–IV."
-      },
-      {
-        "name": "state",
-        "value": "0.2s ease",
-        "purpose": "Hover de botones, enlaces y subrayados."
-      },
-      {
-        "name": "chrome",
-        "value": "0.35s ease-out-expo",
-        "purpose": "Esconder y mostrar header y barra flotante; menú celular 0.4s."
-      }
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Curva de todo movimiento con desplazamiento: entrada, revelado, inclinación, header, menú." },
+      { "name": "hero-in", "value": "opacity 0 a 1 + translateY(14px) a 0, 0.9s ease-out-expo; segundo elemento con 0.12s de demora", "purpose": "Entrada única del hero (home y páginas internas)." },
+      { "name": "reveal-3d", "value": "opacity 0 a 1 (0.7s ease-out), translate 0 28px a 0 y rotate x 14deg a 0 (0.9s ease-out-expo), escalonado 90ms por hermano", "purpose": "Entrada de tarjetas al hacer scroll con [data-reveal]; propiedades individuales para no pisar el transform de la inclinación. Requiere perspective (1100–1400px) en el contenedor." },
+      { "name": "pointer-tilt", "value": "rotateX/rotateY hasta N grados (data-tilt, 4–8); 0.12s linear mientras sigue, 0.5s ease-out-expo al volver", "purpose": "Inclinación con el mouse; solo (hover: hover) and (pointer: fine)." },
+      { "name": "state", "value": "0.2s–0.25s ease", "purpose": "Cambios de color de botones, enlaces y preguntas." },
+      { "name": "reduced-motion", "value": "sin entrada, revelado ni inclinación; transiciones 0.01ms", "purpose": "prefers-reduced-motion: reduce. main conserva overflow-x: clip para el desborde de la perspectiva." }
     ],
     "breakpoints": [
-      {
-        "name": "sm",
-        "value": "40rem"
-      },
-      {
-        "name": "lg",
-        "value": "62.5rem"
-      },
-      {
-        "name": "xl",
-        "value": "80rem"
-      }
+      { "name": "sm", "value": "40rem" },
+      { "name": "lg", "value": "62.5rem" },
+      { "name": "xl", "value": "80rem" }
     ]
   },
   "components": [
     {
-      "name": "Botón de turno",
+      "name": "Botón primario",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Único relleno interactivo del sitio: pedir turno por WhatsApp.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z\"/></svg>Pedir turno por WhatsApp</a>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-btn-primary{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;display:inline-flex;align-items:center;gap:0.75rem;min-height:3.5rem;padding:0 1.75rem;background:var(--color-brand-5);color:var(--color-brand);font-weight:700;font-size:1.125rem;line-height:1.2;text-decoration:none;border-radius:0;transition:background-color 0.2s ease;}.ds-btn-primary:hover{background:#3f2d1d;}.ds-btn-primary:active{transform:translateY(1px);}.ds-btn-primary:focus-visible{outline:2px solid var(--color-brand-5);outline-offset:3px;}"
+      "description": "Píldora en tinta para pedir turno por WhatsApp; la única acción principal.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/></svg>Pedir turno por WhatsApp</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.5rem; padding: 0 2rem; border-radius: 9999px; background: var(--color-brand-5, #533c27); color: var(--color-brand, #f2ede9); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; text-decoration: none; box-shadow: 0 12px 24px -16px rgb(83 60 39 / 0.8); transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--color-brand-4, #86674b); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #533c27; outline-offset: 3px; }"
     },
     {
-      "name": "Botón de turno invertido",
-      "kind": "button",
-      "refersTo": "button-primary-on-ink",
-      "description": "El mismo botón sobre la sección de tinta: papel con texto tinta.",
-      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-inv\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z\"/></svg>Pedir turno por WhatsApp</a></div>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-ink{background:var(--color-brand-5);padding:2rem;}.ds-btn-inv{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;display:inline-flex;align-items:center;gap:0.75rem;min-height:3.5rem;padding:0 1.75rem;background:var(--color-brand);color:var(--color-brand-5);font-weight:700;font-size:1.125rem;text-decoration:none;transition:background-color 0.2s ease;}.ds-btn-inv:hover{background:var(--color-brand-2);}.ds-btn-inv:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px;}"
-    },
-    {
-      "name": "Botón de línea",
+      "name": "Botón de contorno",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secundario: contorno de tinta con flecha, lleva a cada especialidad.",
-      "html": "<a class=\"ds-btn-line\" href=\"#\">Ver cirugía general<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-btn-line{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;display:inline-flex;align-items:center;gap:0.625rem;min-height:3rem;padding:0 1.25rem;border:1.5px solid currentColor;color:var(--color-brand-5);font-weight:700;text-decoration:none;transition:background-color 0.2s ease,color 0.2s ease;}.ds-btn-line:hover{background:var(--color-brand-5);color:var(--color-brand);}.ds-btn-line:focus-visible{outline:2px solid var(--color-brand-5);outline-offset:3px;}"
+      "description": "Píldora transparente con borde suave para acciones secundarias.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Pedir teleconsulta</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.5rem; border-radius: 9999px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); color: #533c27; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 600; text-decoration: none; transition: background-color 0.25s ease, border-color 0.25s ease; } .ds-btn-line:hover { border-color: currentColor; background: color-mix(in srgb, #dbc2a9 35%, transparent); } .ds-btn-line:focus-visible { outline: 2px solid #533c27; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón sobre tinta",
+      "kind": "button",
+      "refersTo": "button-primary-on-ink",
+      "description": "El primario invertido en la sección de cierre sobre fondo tinta.",
+      "html": "<div class=\"ds-on-ink\"><a class=\"ds-btn-ink\" href=\"#\">Pedir turno por WhatsApp</a></div>",
+      "css": ".ds-on-ink { background: linear-gradient(to bottom, #6e5440, #533c27); padding: 2rem; border-radius: 1.5rem; } .ds-btn-ink { display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0 2rem; border-radius: 9999px; background: #f2ede9; color: #533c27; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: background-color 0.25s ease; } .ds-btn-ink:hover { background: #eae1da; } .ds-btn-ink:focus-visible { outline: 2px solid #f2ede9; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Superficie papel redondeada con sombra tintada; base de especialidades, pasos, consultorio y centros.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-icon-badge\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 4h4v6h6v4h-6v6h-4v-6h-6v-4h6z\"/></svg></span><h3 class=\"ds-card-title\">Cirugía general</h3><p class=\"ds-card-text\">Patologías de la vesícula, hernias y pared abdominal.</p><ul class=\"ds-chips\"><li class=\"ds-chip\">Vesícula</li><li class=\"ds-chip\">Hernias</li></ul></article>",
+      "css": ".ds-card { background: #f2ede9; border-radius: 1.5rem; box-shadow: 0 18px 40px -28px rgb(83 60 39 / 0.35); padding: 1.75rem; color: #533c27; font-family: 'Schibsted Grotesk', system-ui, sans-serif; max-width: 22rem; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover { transform: perspective(1200px) rotateX(2deg) rotateY(-3deg); } .ds-icon-badge { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: color-mix(in srgb, #dbc2a9 45%, transparent); color: #533c27; } .ds-card-title { margin: 1.5rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; } .ds-card-text { margin: 0.75rem 0 0; color: #6e5440; line-height: 1.625; } .ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; } .ds-chip { display: inline-flex; border-radius: 9999px; background: color-mix(in srgb, #dbc2a9 40%, transparent); padding: 0.375rem 0.875rem; font-size: 0.875rem; font-weight: 500; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Píldora arena para datos breves; no interactiva.",
+      "html": "<span class=\"ds-chip-solo\">MN 123456 · MP 654321</span>",
+      "css": ".ds-chip-solo { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; background: color-mix(in srgb, #dbc2a9 40%, transparent); color: #533c27; padding: 0.375rem 0.875rem; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Panel de datos clave",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Panel flotante con cuatro datos y divisores finos, al pie del hero.",
+      "html": "<dl class=\"ds-facts\"><div class=\"ds-fact\"><span class=\"ds-fact-badge\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M12 7v5l3 3\"/></svg></span><div><dt>Horario</dt><dd>Miércoles de 8:00 a 11:30</dd></div></div><div class=\"ds-fact\"><span class=\"ds-fact-badge\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\"/><path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z\"/></svg></span><div><dt>Consultorio</dt><dd>Las Lomas Nordelta, Tigre</dd></div></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; background: #f2ede9; border-radius: 1.5rem; box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 24px 50px -30px rgb(83 60 39 / 0.45); font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #533c27; } .ds-fact { display: flex; align-items: center; gap: 1rem; padding: 1.5rem 1.25rem; } .ds-fact + .ds-fact { border-left: 1px solid rgb(83 60 39 / 0.12); } .ds-fact-badge { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 9999px; background: color-mix(in srgb, #dbc2a9 45%, transparent); } .ds-fact dt { font-size: 0.875rem; font-weight: 600; color: #6e5440; } .ds-fact dd { margin: 0.125rem 0 0; font-weight: 500; }"
     },
     {
       "name": "Navegación",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Header fijo en papel: monograma, enlaces con subrayado y botón compacto.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-mono\">PF</span><nav><a href=\"#\" aria-current=\"page\">Especialidades</a><a href=\"#\">Sobre mí</a><a href=\"#\">Consultorio</a><a class=\"ds-nav-btn\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z\"/></svg>Pedir turno</a></nav></header>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-nav{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:4.5rem;padding:0 1.5rem;background:var(--color-brand);color:var(--color-brand-5);border-bottom:1px solid color-mix(in srgb,var(--color-brand-5) 22%,transparent);}.ds-mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1.5px solid currentColor;font-weight:800;letter-spacing:-0.04em;}.ds-nav nav{display:flex;align-items:center;gap:1.25rem;}.ds-nav nav a{color:inherit;font-size:0.9375rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:0.4em;text-decoration-color:transparent;transition:text-decoration-color 0.2s ease;}.ds-nav nav a:hover,.ds-nav nav a[aria-current=page]{text-decoration-color:currentColor;}.ds-nav nav a:focus-visible{outline:2px solid var(--color-brand-5);outline-offset:3px;}.ds-nav nav .ds-nav-btn{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.75rem;padding:0 1.25rem;background:var(--color-brand-5);color:var(--color-brand);font-size:1rem;font-weight:700;text-decoration:none;}.ds-nav nav .ds-nav-btn:hover{background:#3f2d1d;}"
+      "refersTo": "button-primary",
+      "description": "Header papel con monograma, enlaces con subrayado al hover y botón compacto.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-mono\">PF</span><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Especialidades</a><a href=\"#\">Sobre mí</a><a href=\"#\">Consultorio</a><a class=\"ds-nav-cta\" href=\"#\">Pedir turno</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; padding: 0 1.5rem; background: #f2ede9; border-bottom: 1px solid color-mix(in srgb, #533c27 12%, transparent); box-shadow: 0 8px 24px -20px rgb(83 60 39 / 0.6); font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #533c27; } .ds-mono { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #533c27; color: #f2ede9; font-weight: 600; letter-spacing: -0.04em; } .ds-nav-links { display: flex; align-items: center; gap: 1.25rem; } .ds-nav-links a { color: inherit; font-size: 0.9375rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.4em; text-decoration-color: transparent; transition: text-decoration-color 0.2s ease; } .ds-nav-links a:hover, .ds-nav-links a[aria-current='page'] { text-decoration-color: currentColor; } .ds-nav-links a.ds-nav-cta { min-height: 2.75rem; display: inline-flex; align-items: center; padding: 0 1.25rem; border-radius: 9999px; background: #533c27; color: #f2ede9; font-size: 1rem; font-weight: 600; text-decoration: none; } .ds-nav-links a.ds-nav-cta:hover { background: #86674b; } .ds-nav a:focus-visible { outline: 2px solid #533c27; outline-offset: 3px; }"
     },
     {
-      "name": "Lámina",
-      "kind": "card",
-      "refersTo": "plate",
-      "description": "Marco de atlas para imágenes y esquemas, con pie numerado en romanos.",
-      "html": "<figure class=\"ds-plate\"><div class=\"ds-plate-img\"></div><figcaption class=\"ds-plate-cap\"><span>Lám. III</span><span>Cirugía general</span></figcaption></figure>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-plate{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;margin:0;max-width:20rem;padding:1rem;border:1.5px solid var(--color-brand-5);background:var(--color-brand-1);color:var(--color-brand-5);}.ds-plate-img{aspect-ratio:16/15;background:repeating-linear-gradient(38deg,transparent 0 4px,color-mix(in srgb,var(--color-brand-4) 55%,transparent) 4px 5px);}.ds-plate-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid color-mix(in srgb,var(--color-brand-5) 25%,transparent);font-size:0.8125rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;font-variant-numeric:tabular-nums;}"
-    },
-    {
-      "name": "Leyenda numerada",
+      "name": "Pregunta frecuente",
       "kind": "custom",
-      "refersTo": "legend-row",
-      "description": "Lista con filetes y número tabular que explica una lámina.",
-      "html": "<ol class=\"ds-legend\"><li><span class=\"ds-n\">1</span><span>Vesícula (colecistectomía)</span></li><li><span class=\"ds-n\">2</span><span>Hernia umbilical y eventración</span></li><li><span class=\"ds-n\">3</span><span>Hernia inguinal</span></li></ol>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-legend{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;list-style:none;margin:0;padding:0;max-width:36rem;border-top:1.5px solid var(--color-brand-5);color:var(--color-brand-5);font-size:1.125rem;}.ds-legend li{display:grid;grid-template-columns:2rem 1fr;gap:0.25rem 1rem;padding:0.875rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-brand-5) 25%,transparent);}.ds-n{font-weight:700;font-variant-numeric:tabular-nums;}"
-    },
-    {
-      "name": "Línea guía",
-      "kind": "custom",
-      "description": "Línea de 1px con punto que conecta la lámina con su leyenda; se dibuja una vez.",
-      "html": "<div class=\"ds-guide-wrap\"><span class=\"ds-guide\"><span class=\"ds-dot\"></span></span><span class=\"ds-gn\">1</span><span class=\"ds-gl\">Matrícula</span></div>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-guide-wrap{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;display:flex;align-items:center;gap:0.75rem;padding-left:5rem;color:var(--color-brand-5);}.ds-guide{position:relative;display:block;width:4.5rem;height:1px;margin-left:-5rem;background:var(--color-brand-5);animation:ds-draw 1.1s var(--ease-out-expo) 0.35s both;}.ds-dot{position:absolute;left:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--color-brand-5);}.ds-gn{font-weight:700;font-variant-numeric:tabular-nums;}.ds-gl{font-size:0.875rem;font-weight:600;letter-spacing:0.025em;text-transform:uppercase;color:var(--color-ink-2);}@keyframes ds-draw{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}@media (prefers-reduced-motion:reduce){.ds-guide{animation:none;}}"
-    },
-    {
-      "name": "Enlace de texto",
-      "kind": "custom",
-      "description": "Acción secundaria con subrayado al 45% que se completa en hover.",
-      "html": "<a class=\"ds-link\" href=\"#\">Pedir teleconsulta</a>",
-      "css": ":host{--color-brand:#f2ede9;--color-brand-1:#eae1da;--color-brand-2:#dbc2a9;--color-brand-4:#86674b;--color-brand-5:#533c27;--color-ink-2:#6e5440;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-link{font-family:'Schibsted Grotesk','Schibsted Fallback',system-ui,sans-serif;color:var(--color-brand-5);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.25em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color 0.2s ease;}.ds-link:hover{text-decoration-color:currentColor;}.ds-link:focus-visible{outline:2px solid var(--color-brand-5);outline-offset:3px;}"
+      "refersTo": "card-soft",
+      "description": "Acordeón nativo sobre tarjeta suave con signo más que gira.",
+      "html": "<details class=\"ds-faq\"><summary><span>¿Atendés por obra social?</span><span class=\"ds-faq-icon\" aria-hidden=\"true\"></span></summary><p>Consultá por WhatsApp con el nombre de tu cobertura.</p></details>",
+      "css": ".ds-faq { background: color-mix(in srgb, #eae1da 70%, #f2ede9); border-radius: 1.5rem; color: #533c27; font-family: 'Schibsted Grotesk', system-ui, sans-serif; transition: background-color 0.2s ease; max-width: 40rem; } .ds-faq:hover, .ds-faq[open] { background: #eae1da; } .ds-faq summary { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 1.5rem; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq p { margin: 0; padding: 0 1.5rem 1.5rem; color: #6e5440; line-height: 1.625; } .ds-faq-icon { position: relative; flex: none; width: 16px; height: 16px; margin-top: 6px; } .ds-faq-icon::before, .ds-faq-icon::after { content: ''; position: absolute; left: 0; top: 7.25px; width: 16px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-faq-icon::after { transform: rotate(90deg); } .ds-faq[open] .ds-faq-icon::after { transform: rotate(0deg); } .ds-faq summary:focus-visible { outline: 2px solid #533c27; outline-offset: 3px; border-radius: 1.5rem; }"
     }
   ],
   "narrative": {
-    "northStar": "Lámina de atlas",
-    "overview": "El sitio se lee como un atlas de cirugía impreso en sepia. Cada parte importante es una lámina numerada en romanos (Lám. I a VI): un marco fino de tinta sobre papel apenas más oscuro, con su pie de lámina en versalitas y una leyenda numerada al lado que explica lo que se ve. Los dibujos son esquemas de línea grabada con trama de rayado, no ilustraciones; la foto de la doctora es la Lámina I y se trata con el mismo marco.\n\nLa densidad es de libro de consulta, no de folleto: mucho papel, columnas asimétricas sobre una grilla de 12, texto generoso para un público adulto de todas las edades y una sola grotesca en todos los roles. La jerarquía la dan el peso, el tamaño y los filetes, nunca el color: toda la paleta es una escala de un mismo marrón. El único relleno que llama la acción es el botón de turno por WhatsApp.\n\nEl movimiento tiene un solo momento autorado: en la Lámina I las líneas guía se dibujan desde la foto hacia la leyenda, y los dibujos de las demás láminas se trazan de arriba hacia abajo al entrar en pantalla. Con movimiento reducido todo aparece quieto y completo.",
+    "northStar": "El consultorio sereno",
+    "overview": "El sitio se siente como la sala de espera de un consultorio privado bien cuidado: papel cálido, arena suave, tinta marrón para todo lo que se lee y un único gesto de acción, el botón píldora para pedir turno por WhatsApp. Es la versión anterior del sitio, pulida: profesional y cercana, sin conceptos de autor. Lo que da profundidad no son ilustraciones sino superficies redondeadas que flotan apenas sobre el fondo y un movimiento 3D contenido que hace que las tarjetas entren girando levemente y respondan al mouse.\n\nLa densidad es baja y la lectura, rápida: cada sección abre con un título centrado y una bajada en tinta secundaria, y debajo una grilla de tarjetas. La foto real de la doctora, recortada en círculo con un aro de profundidad detrás, es la única imagen protagonista. Los íconos son de línea, del mismo grosor en todo el sitio, siempre dentro de un círculo arena.\n\nRechazos confirmados por la usuaria: el héroe médico genérico de stock y los mundos conceptuales (la dirección \"Lámina de atlas\", con grabados y dibujos de anatomía, se construyó y se descartó por no parecer de una doctora ni profesional).",
     "keyCharacteristics": [
-      "Láminas numeradas en romanos con filete de tinta (1.5px) y pie de lámina en versalitas.",
-      "Leyendas numeradas con filetes: número tabular en negrita, rótulo, valor.",
-      "Líneas guía de 1px con punto que conectan la imagen con su leyenda.",
-      "Dibujos de línea grabada con trama de rayado a ±38°, en tinta y trama.",
-      "Una sola grotesca autoalojada (Schibsted Grotesk) con numerales de caja alta.",
-      "Esquinas rectas, sin sombras blandas; un único acento relleno."
+      "Paleta monocroma cálida: papel, lámina, arena, trama y tinta; nada fuera de esa familia.",
+      "Fondos de sección en degradés verticales suaves entre tonos vecinos, sin cortes duros.",
+      "Tarjetas redondeadas (1.5rem) con sombra difusa y tintada, sin borde.",
+      "Botones píldora: primario en tinta, secundario con contorno.",
+      "Schibsted Grotesk en seminegrita para títulos, regular para texto.",
+      "Movimiento 3D: entrada del hero, revelado al hacer scroll con giro en X, inclinación con puntero fino; todo apagado con movimiento reducido."
     ],
     "rules": [
-      {
-        "name": "La Regla del Único Relleno",
-        "body": "El único bloque de color relleno interactivo es el botón de turno en tinta. Sobre la sección de tinta se invierte (papel con texto tinta), nunca se agrega un segundo color.",
-        "section": "colors"
-      },
-      {
-        "name": "La Regla de la Trama",
-        "body": "Trama clara es solo línea; trama es línea o texto grande; todo texto de lectura va en tinta o tinta secundaria.",
-        "section": "colors"
-      },
-      {
-        "name": "La Regla de la Paleta Fija",
-        "body": "Los seis valores de marca (papel, lámina, arena, trama clara, trama, tinta) son un compromiso del cliente. Los derivados (tinta secundaria, tinta honda) se obtienen oscureciendo la misma tinta, nunca cambiando de matiz.",
-        "section": "colors"
-      },
-      {
-        "name": "La Regla de la Grotesca Única",
-        "body": "Una sola familia para todo. La jerarquía sale de peso y tamaño; no se suma una serif ni una mono.",
-        "section": "typography"
-      },
-      {
-        "name": "La Regla del Numeral Tabular",
-        "body": "Todo número que ordena (leyendas, láminas, matrículas, teléfono) va en numerales tabulares y en negrita.",
-        "section": "typography"
-      },
-      {
-        "name": "La Regla del Texto Generoso",
-        "body": "Ningún texto de lectura baja de 1.125rem; las etiquetas de 0.8125rem son solo rótulos en mayúsculas.",
-        "section": "typography"
-      },
-      {
-        "name": "La Regla de la Página Impresa",
-        "body": "Sin sombras blandas, sin blur, sin elevación. Lo que se separa, se separa con un filete o con un cambio de tono.",
-        "section": "elevation"
-      }
+      { "name": "The Una Familia Rule", "body": "Ningún color fuera de papel, lámina, arena, trama y tinta. Los matices se obtienen con `color-mix` o alfa de estos mismos valores, nunca con un tono nuevo.", "section": "colors" },
+      { "name": "The Tinta Lee Rule", "body": "El texto va en Tinta o Tinta secundaria. Trama y Arena nunca llevan texto de cuerpo.", "section": "colors" },
+      { "name": "The Degradé Sin Corte Rule", "body": "Las secciones pasan de un fondo al siguiente con degradés verticales entre tonos vecinos (papel a lámina, lámina a arena 60%, tinta secundaria a tinta), y cada sección arranca en el color en que terminó la anterior.", "section": "colors" },
+      { "name": "The Peso No Grito Rule", "body": "La jerarquía sale de peso 600 y tamaño; nunca de mayúsculas sostenidas, tracking abierto ni pesos 800–900.", "section": "typography" },
+      { "name": "The Título Equilibrado Rule", "body": "h1–h3 llevan `text-wrap: balance` y tracking negativo; los párrafos, `text-wrap: pretty`.", "section": "typography" },
+      { "name": "The Sombra Tintada Rule", "body": "Toda sombra es `rgb(83 60 39 / α)` con dispersión negativa. Nunca negro puro, nunca sombras duras desplazadas.", "section": "elevation" },
+      { "name": "The 3D Con Freno Rule", "body": "El giro es leve (14° de entrada, 4–8° de inclinación), siempre termina en reposo plano y desaparece con movimiento reducido o puntero grueso. Cada contenedor con tarjetas 3D lleva `perspective`, y `main` mantiene `overflow-x: clip`.", "section": "elevation" }
     ],
     "dos": [
-      "**Do** presentar cada imagen o esquema principal como una lámina: filete de 1.5px en tinta, fondo lámina y pie \"Lám. [romano] · tema\" en versalitas.",
-      "**Do** explicar lo que muestra una lámina con una leyenda numerada al lado, con números tabulares en negrita.",
-      "**Do** dejar el botón de turno como el único relleno de tinta en cada pantalla, e invertirlo a papel sobre fondos de tinta.",
-      "**Do** usar tinta o tinta secundaria para todo texto de lectura, a 1.125rem o más.",
-      "**Do** separar con filetes y cambios de tono (papel, lámina, tinta), y mantener todas las esquinas rectas.",
-      "**Do** componer en la grilla de 12 de forma asimétrica, con título angosto y contenido desplazado.",
-      "**Do** dibujar ilustraciones nuevas como grabado de línea con trama de rayado en tinta y trama."
+      "**Do** usar el botón primario en Tinta para pedir turno por WhatsApp, y el de contorno para cualquier acción secundaria; ambos en píldora.",
+      "**Do** apoyar las tarjetas en Papel con radio de 1.5rem y la sombra tintada `0 18px 40px -28px rgb(83 60 39 / 0.35)`.",
+      "**Do** pasar de una sección a la siguiente con degradés verticales entre tonos vecinos de la paleta.",
+      "**Do** poner los íconos de línea dentro de un círculo Arena al 45%, con trazo 1.7.",
+      "**Do** darle `perspective` al contenedor de cualquier grupo de tarjetas con `data-reveal` o `data-tilt`, y mantener `overflow-x: clip` en `main`.",
+      "**Do** desactivar entrada, revelado e inclinación con `prefers-reduced-motion: reduce`, y la inclinación con puntero grueso.",
+      "**Do** escribir el texto de apoyo en Tinta secundaria y el principal en Tinta."
     ],
     "donts": [
-      "**Don't** usar sombras blandas, blur ni tarjetas con esquinas redondeadas.",
-      "**Don't** armar filas de tarjetas con íconos ni el héroe médico genérico de foto con titular aspiracional.",
-      "**Don't** agregar un segundo color de acento ni rellenar otro botón con tinta.",
-      "**Don't** poner texto en trama clara, ni texto de lectura chico en trama.",
-      "**Don't** usar la etiqueta en versalitas como antetítulo encima de un título de sección; vive en el pie de lámina y en encabezados de columna.",
-      "**Don't** sumar otra familia tipográfica ni íconos rellenos de librería.",
-      "**Don't** animar texto desde transparente; el movimiento es de líneas y dibujos, y respeta prefers-reduced-motion."
+      "**Don't** usar fotos genéricas de stock médico ni ilustraciones conceptuales (grabados, láminas, dibujos de anatomía); la única imagen protagonista es la foto real de la doctora.",
+      "**Don't** introducir colores fuera de la familia papel, lámina, arena, trama y tinta, ni sombras en negro.",
+      "**Don't** poner texto de cuerpo en Trama ni en Arena.",
+      "**Don't** usar mayúsculas sostenidas, tracking abierto ni etiquetas tipo antetítulo sobre los títulos de sección.",
+      "**Don't** usar esquinas rectas ni bordes duros de contorno en tarjetas.",
+      "**Don't** girar las tarjetas más de 14° en la entrada ni más de 8° con el puntero, ni dejar contenido oculto si el JS no corre."
     ]
   }
 }

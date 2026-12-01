@@ -68,9 +68,8 @@ Nordelta y en hospital público.
 - Dominio canónico: `https://drafernandez.com.ar` (sin www); www redirige 308.
 - Sin formularios que pidan datos de salud o síntomas. El contacto es solo para
   turnos y consultas administrativas, por WhatsApp.
-- **PENDIENTE:** lista de obras sociales y prepagas, y si atiende particulares.
-  Mientras no esté, se muestra un mensaje que invita a consultar la cobertura
-  por WhatsApp, sin nombrar ninguna.
+- **Cobertura:** atiende particulares. No se publica ninguna obra social ni
+  prepaga; se invita a consultar la cobertura por WhatsApp.
 - **PENDIENTE:** días de atención en el Hospital Eva Perón (no se publican).
 - No tiene redes sociales ni perfil de Google Business verificado: no hay
   `sameAs`. La doctora no va a hacer la verificación por video de Google
@@ -84,6 +83,11 @@ Nordelta y en hospital público.
 - Tipografía: **se puede cambiar** por una moderna, profesional y adecuada a
   salud (autoalojada).
 - Voz: español rioplatense, **de vos**. Profesional, clara y cálida.
+
+- **Estilo (decisión del 2026-12-01):** sutil y profesional, en el espíritu
+  de la versión anterior del sitio (fondos beige suaves, tarjetas redondeadas,
+  foto circular, tipografía liviana). Sin dibujos de anatomía. Se descartó la
+  dirección "Lámina de atlas" por no parecer de una doctora.
 
 ## Evidence on Hand
 
