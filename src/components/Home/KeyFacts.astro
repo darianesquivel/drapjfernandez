@@ -1,0 +1,75 @@
+---
+import Icon from "../Icon.astro";
+import { CREDENTIALS } from "../../consts";
+
+const facts = [
+  { icon: "id" as const, label: "Matrícula", value: `MN ${CREDENTIALS.mn} · MP ${CREDENTIALS.mp}` },
+  { icon: "pin" as const, label: "Consultorio", value: "Las Lomas Nordelta, Tigre" },
+  { icon: "clock" as const, label: "Horario", value: "Miércoles de 8:00 a 11:30 + teleconsulta" },
+  { icon: "shield" as const, label: "Cobertura", value: "Particulares. Obras sociales: consultá" },
+];
+---
+
+{/*
+  Datos clave: un único panel que flota entre el hero y la sección de
+  especialidades.
+*/}
+<section class="facts" data-section="datos-clave" aria-labelledby="datos-clave-t">
+  <h2 id="datos-clave-t" class="sr-only">Datos clave</h2>
+  <div class="mx-auto max-w-[1200px] px-5 [perspective:1400px] lg:px-10">
+    <ul class="panel grid sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        facts.map((f) => (
+          <li class="fact flex items-center gap-4 px-5 py-4 lg:gap-3.5 lg:px-5 lg:py-6">
+            <span class="icon-badge">
+              <Icon name={f.icon} />
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink-2">{f.label}</p>
+              <p class={`mt-0.5 leading-snug font-medium lg:text-[0.9375rem] ${f.icon === "id" ? "xl:whitespace-nowrap" : ""}`}>{f.value}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* El fondo pasa en degradé del papel del hero al tono de la sección
+     siguiente, que arranca en ese mismo color: sin ningún corte. */
+  .facts {
+    padding-bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      var(--color-brand) 0 25%,
+      var(--color-brand-1) 100%
+    );
+  }
+  .panel {
+    background: var(--color-brand);
+    border-radius: 1.5rem;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 24px 50px -30px rgb(83 60 39 / 0.45);
+  }
+  /* Separadores finos entre columnas (y entre filas en celular/tablet). */
+  .fact + .fact {
+    border-top: 1px solid rgb(83 60 39 / 0.12);
+  }
+  @media (min-width: 40rem) {
+    .fact:nth-child(2) {
+      border-top: 0;
+      border-left: 1px solid rgb(83 60 39 / 0.12);
+    }
+    .fact:nth-child(4) {
+      border-left: 1px solid rgb(83 60 39 / 0.12);
+    }
+  }
+  @media (min-width: 62.5rem) {
+    .fact + .fact {
+      border-top: 0;
+      border-left: 1px solid rgb(83 60 39 / 0.12);
+    }
+  }
+</style>

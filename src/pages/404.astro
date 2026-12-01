@@ -16,19 +16,16 @@ const links = [
   noindex
 >
   <section data-section="404">
-    <div class="mx-auto max-w-[1320px] px-5 pt-28 pb-24 lg:px-10 lg:pt-40 lg:pb-32">
-      <h1 class="max-w-3xl text-5xl leading-[1] font-bold tracking-[-0.035em] lg:text-7xl">
+    <div class="mx-auto max-w-3xl px-5 pt-32 pb-24 text-center lg:pt-44 lg:pb-32">
+      <h1 class="text-4xl leading-[1.05] tracking-[-0.03em] lg:text-6xl">
         No encontramos esta página
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed">
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
         Puede que el enlace haya cambiado. Probá con alguna de estas secciones.
       </p>
-      <ul class="legend mt-10 max-w-xl">
-        {links.map((l, i) => (
-          <li>
-            <span class="legend-n" aria-hidden="true">{i + 1}</span>
-            <a href={l.href} class="link text-lg font-semibold">{l.label}</a>
-          </li>
+      <ul class="mt-10 flex flex-wrap justify-center gap-3">
+        {links.map((l) => (
+          <li><a href={l.href} class="btn-line">{l.label}</a></li>
         ))}
       </ul>
     </div>

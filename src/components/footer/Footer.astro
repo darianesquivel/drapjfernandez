@@ -11,8 +11,8 @@ const links = [
 ];
 ---
 
-<footer class="bg-brand pb-24 lg:pb-0" data-section="footer">
-  <div class="mx-auto grid max-w-[1320px] gap-10 px-5 py-16 lg:grid-cols-12 lg:px-10">
+<footer class="border-t border-brand-5/10 bg-brand pb-24 lg:pb-0" data-section="footer">
+  <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-16 lg:grid-cols-12 lg:px-10">
     <div class="lg:col-span-5">
       <Logo size="lg" />
       <p class="mt-5 max-w-sm leading-relaxed">
@@ -24,14 +24,14 @@ const links = [
     </div>
 
     <nav class="lg:col-span-3" aria-label="Secundaria">
-      <h2 class="plate-cap text-ink-2">Especialidades y más</h2>
+      <h2 class="text-sm font-semibold text-ink-2">Especialidades y más</h2>
       <ul class="mt-4 flex flex-col gap-2.5">
         {links.map((l) => <li><a href={l.href} class="link">{l.label}</a></li>)}
       </ul>
     </nav>
 
     <div class="lg:col-span-4">
-      <h2 class="plate-cap text-ink-2">Consultorio</h2>
+      <h2 class="text-sm font-semibold text-ink-2">Consultorio</h2>
       <address class="mt-4 not-italic leading-relaxed">
         {OFFICE.name}<br />
         {OFFICE.street}, {OFFICE.locality}, {OFFICE.region}<br />
@@ -44,7 +44,7 @@ const links = [
           target="_blank"
           rel="noopener noreferrer"
           data-location="footer"
-          class="link font-bold tabular-nums"
+          class="link font-semibold tabular-nums"
         >
           {CONTACT.phoneDisplay}
         </a>
@@ -52,7 +52,7 @@ const links = [
     </div>
   </div>
 
-  <div class="mx-auto flex max-w-[1320px] flex-col gap-2 border-t border-brand-5/20 px-5 py-6 text-sm text-ink-2 sm:flex-row sm:justify-between lg:px-10">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-2 border-t border-brand-5/20 px-5 py-6 text-sm text-ink-2 sm:flex-row sm:justify-between lg:px-10">
     <p>© {new Date().getFullYear()} {SITE.name}</p>
     <p>
       Diseño y desarrollo:

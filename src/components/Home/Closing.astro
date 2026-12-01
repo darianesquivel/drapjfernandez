@@ -14,13 +14,13 @@ const {
 } = Astro.props;
 ---
 
-<section id="turno" class="on-ink bg-brand-5 text-brand" data-section={location} data-hide-float>
-  <div class="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 lg:grid-cols-12 lg:items-end lg:gap-16 lg:px-10 lg:py-28">
-    <div class="lg:col-span-7">
-      <h2 class="text-5xl font-bold lg:text-7xl">{title}</h2>
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-brand-1 lg:text-xl">{text}</p>
+<section id="turno" class="on-ink bg-gradient-to-b from-ink-2 to-brand-5 text-brand" data-section={location} data-hide-float>
+  <div class="mx-auto flex max-w-3xl flex-col items-center px-5 py-20 text-center lg:py-28">
+    <div>
+      <h2 class="text-4xl lg:text-5xl">{title}</h2>
+      <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-brand-1 lg:text-xl">{text}</p>
     </div>
-    <div class="flex flex-col gap-4 lg:col-span-5 lg:items-start">
+    <div class="mt-8 flex w-full flex-col items-center gap-4">
       <a
         href={waLink(WA_MESSAGES.turno)}
         target="_blank"
@@ -36,7 +36,7 @@ const {
         target="_blank"
         rel="noopener noreferrer"
         data-location={`${location}-cobertura`}
-        class="link font-semibold"
+        class="btn-line w-full sm:w-auto"
       >
         Consultar por mi obra social o prepaga
       </a>
@@ -51,6 +51,6 @@ const {
     color: var(--color-brand-5);
   }
   .closing-btn:hover {
-    background: var(--color-brand-2);
+    background: var(--color-brand-1);
   }
 </style>

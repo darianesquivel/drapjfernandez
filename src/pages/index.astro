@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Home/Hero.astro";
+import KeyFacts from "../components/Home/KeyFacts.astro";
 import Specialties from "../components/Home/Specialties.astro";
 import About from "../components/Home/About.astro";
 import FirstVisit from "../components/Home/FirstVisit.astro";
@@ -12,6 +13,7 @@ import { FAQ } from "../data/faq";
 
 <Layout faq={FAQ}>
   <Hero />
+  <KeyFacts />
   <Specialties />
   <About />
   <FirstVisit />

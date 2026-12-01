@@ -1,41 +1,26 @@
 ---
 import WaIcon from "../WaIcon.astro";
-import { COBERTURAS } from "../../data/coberturas";
-import { CREDENTIALS, OFFICE, waLink, WA_MESSAGES } from "../../consts";
+import Icon from "../Icon.astro";
+import { OFFICE, waLink, WA_MESSAGES } from "../../consts";
 
-const legend = [
-  { label: "Matrícula", value: `MN ${CREDENTIALS.mn} · MP ${CREDENTIALS.mp}` },
-  {
-    label: "Consultorio",
-    value: `${OFFICE.shortName}, ${OFFICE.street}. ${OFFICE.hoursDisplay}`,
-  },
-  { label: "Modalidad", value: "Presencial y teleconsulta" },
-  {
-    label: "Cobertura",
-    value:
-      COBERTURAS.length > 0
-        ? COBERTURAS.join(", ")
-        : "Consultá por WhatsApp si atiende con tu obra social o prepaga",
-  },
-];
 ---
 
-<section id="inicio" class="hero" data-section="hero">
-  <div class="mx-auto grid max-w-[1320px] gap-x-20 px-5 pt-24 pb-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:px-10 lg:pt-28 lg:pb-24">
-    <div class="hero-copy" data-hide-float>
+<section id="inicio" class="hero relative overflow-hidden" data-section="hero">
+  <div class="mx-auto grid max-w-[1200px] items-center gap-8 px-5 pt-20 pb-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-32 lg:pb-14">
+    <div class="hero-in order-2 text-center lg:order-1 lg:text-left" data-hide-float>
       <h1>
-        <span class="block text-[2.75rem] leading-[0.98] font-bold tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem] xl:text-[5.25rem]">
+        <span class="block text-[2.5rem] leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem]">
           Dra. Pamela J. Fernandez
         </span>
-        <span class="mt-4 block text-xl leading-snug font-medium tracking-[-0.01em] text-ink-2 lg:mt-5 lg:text-[1.625rem]">
+        <span class="mt-3 block text-xl leading-snug font-normal text-ink-2 lg:text-2xl">
           Cirujana general, bariátrica y percutánea en Nordelta, Tigre
         </span>
       </h1>
-      <p class="mt-5 max-w-[34rem] text-lg leading-relaxed lg:mt-6 lg:text-xl">
-        Atiendo en consultorio privado en {OFFICE.shortName} y por teleconsulta.
-        Escribí por WhatsApp y coordinamos tu turno.
+      <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed lg:mx-0">
+        Atiendo en consultorio privado en {OFFICE.shortName} y por
+        teleconsulta. Escribí por WhatsApp y coordinamos tu turno.
       </p>
-      <div class="mt-7 lg:hidden">
+      <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
         <a
           href={waLink(WA_MESSAGES.turno)}
           target="_blank"
@@ -46,120 +31,56 @@ const legend = [
           <WaIcon />
           Pedir turno por WhatsApp
         </a>
-      </div>
-    </div>
-
-    <figure class="hero-plate plate plate-in mt-10 p-3 lg:mt-0 lg:p-4">
-      <img
-        src="/hero-image.webp"
-        srcset="/hero-image-460.webp 460w, /hero-image.webp 599w"
-        sizes="(min-width: 1000px) 460px, calc(100vw - 64px)"
-        alt="Retrato de la Dra. Pamela J. Fernandez con ambo blanco, sonriendo."
-        width="599"
-        height="718"
-        fetchpriority="high"
-        decoding="async"
-        class="block aspect-[5/6] w-full object-cover"
-      />
-      <figcaption class="plate-cap mt-3 flex justify-between gap-4">
-        <span>Lám. I</span>
-        <span>Cirujana · MN {CREDENTIALS.mn}</span>
-      </figcaption>
-    </figure>
-
-    <div class="hero-legend mt-10 lg:mt-10">
-      <h2 class="sr-only">Datos clave</h2>
-      <dl class="legend">
-        {
-          legend.map((row, i) => (
-            <div class="guide-row">
-              <dt class="legend-n row-span-2 lg:row-span-1">
-                <span class="guide guide-draw" aria-hidden="true">
-                  <span class="guide-dot" />
-                </span>
-                <span aria-hidden="true">{i + 1}</span>
-                <span class="sr-only">{row.label}</span>
-              </dt>
-              <dd class="text-sm font-semibold tracking-wide text-ink-2 uppercase lg:pt-0.5" aria-hidden="true">
-                {row.label}
-              </dd>
-              <dd class="text-[1.0625rem] leading-snug">{row.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-3 lg:flex" data-hide-float>
-        <a
-          href={waLink(WA_MESSAGES.turno)}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-location="hero"
-          class="btn-primary"
-        >
-          <WaIcon />
-          Pedir turno por WhatsApp
-        </a>
         <a
           href={waLink(WA_MESSAGES.teleconsulta)}
           target="_blank"
           rel="noopener noreferrer"
           data-location="hero-teleconsulta"
-          class="link font-semibold"
+          class="btn-line w-full whitespace-nowrap sm:w-auto"
         >
+          <Icon name="video" size={20} />
           Pedir teleconsulta
         </a>
+      </div>
+    </div>
+
+    <div class="hero-in-2 order-1 flex justify-center [perspective:1100px] lg:order-2 lg:justify-end">
+      <div class="photo-3d relative" data-tilt="8">
+        <span class="ring" aria-hidden="true"></span>
+        <img
+        src="/hero-image.webp"
+        srcset="/hero-image-460.webp 460w, /hero-image.webp 599w"
+        sizes="(min-width: 1000px) 400px, 256px"
+        alt="Retrato de la Dra. Pamela J. Fernandez con ambo blanco, sonriendo."
+        width="599"
+        height="718"
+        fetchpriority="high"
+        decoding="async"
+        class="photo relative block h-auto w-[200px] sm:w-64 lg:w-[400px]"
+      />
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Celular: copy y botón arriba, lámina y leyenda debajo. Escritorio: lámina
-     a la izquierda ocupando dos filas, copy y leyenda a la derecha. */
-  @media (min-width: 1000px) {
-    .hero-plate {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      align-self: start;
-    }
-    .hero-copy,
-    .hero-legend {
-      grid-column: 2;
-    }
-    .guide-row {
-      position: relative;
-      grid-template-columns: 2rem 8rem 1fr !important;
-      align-items: baseline;
-    }
-    /* Línea guía: sale del borde de la lámina y llega al número. */
-    .guide {
-      position: absolute;
-      top: 1.45rem;
-      right: calc(100% + 0.5rem);
-      width: 4.5rem;
-      height: 1px;
-      background: var(--color-brand-5);
-    }
-    .guide-dot {
-      position: absolute;
-      left: -3px;
-      top: -2.5px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-brand-5);
-    }
+  .photo-3d {
+    transform-style: preserve-3d;
   }
-  /* Las líneas guía solo desde 1280px, donde la leyenda cae a la altura de
-     la lámina. Entre 1000 y 1279 la leyenda queda debajo y no se dibujan. */
-  @media (max-width: 1279px) {
-    .guide {
-      display: none;
-    }
+  .photo {
+    transform: translateZ(40px);
   }
-  @media (min-width: 1280px) {
-    .guide-row {
-      padding-block: 0.625rem !important;
-    }
+  /* Aro de profundidad detrás de la foto: queda más atrás en el eje Z. */
+  .ring {
+    position: absolute;
+    inset: 22% 4% 0 4%;
+    border-radius: 9999px;
+    border: 1.5px solid rgb(134 103 75 / 0.35);
+    transform: translateZ(-30px) scale(1.06);
+  }
+  .hero {
+    background:
+      radial-gradient(55% 45% at 80% 32%, rgb(219 194 169 / 0.5), transparent 70%),
+      var(--color-brand);
   }
 </style>

@@ -1,21 +1,22 @@
 ---
 import WaIcon from "../WaIcon.astro";
+import Icon from "../Icon.astro";
 import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
 ---
 
-<section id="consultorio" class="below-fold border-t border-brand-5/20 bg-brand-1" data-section="consultorio">
-  <div class="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-32">
-    <h2 class="max-w-3xl text-4xl font-bold lg:text-6xl">Dónde y cuándo atiendo</h2>
+<section id="consultorio" class="below-fold bg-gradient-to-b from-brand-1 to-brand-2/60" data-section="consultorio">
+  <div class="mx-auto max-w-[1200px] px-5 py-20 lg:px-10 lg:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl lg:text-5xl">Dónde y cuándo atiendo</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2">
+        Consultorio en Nordelta, teleconsulta y hospital público.
+      </p>
+    </div>
 
-    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+    <div class="mt-12 grid grid-cols-[minmax(0,1fr)] gap-6 [perspective:1400px] lg:mt-16 lg:grid-cols-12">
       {/* Mapa liviano: imagen estática que abre Google Maps. Sin iframe. */}
-      <figure class="plate bg-brand p-3 lg:col-span-7 lg:p-4">
-        <a
-          href={OFFICE.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="map group relative block overflow-hidden"
-        >
+      <div class="card overflow-hidden lg:col-span-7" data-reveal>
+        <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" class="map group relative block">
           <img
             src="/mapa-nordelta.webp"
             alt={`Mapa de Nordelta con la ubicación de ${OFFICE.shortName}, sobre ${OFFICE.street}.`}
@@ -25,43 +26,41 @@ import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
             decoding="async"
             class="block aspect-[3/2] w-full object-cover"
           />
-          <span class="pin" aria-hidden="true">
-            <span class="pin-dot"></span>
-            <span class="pin-line"></span>
-            <span class="pin-label">1</span>
-          </span>
-          <span class="absolute right-3 bottom-3 inline-flex items-center gap-2 bg-brand-5 px-3 py-2 text-sm font-bold text-brand">
+          <span class="pin" aria-hidden="true"></span>
+          <span class="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-brand-5 px-4 py-2 text-sm font-semibold text-brand">
             Abrir en Google Maps
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            <Icon name="external" size={16} />
           </span>
         </a>
-        <figcaption class="plate-cap mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
-          <span>Lám. VI · Nordelta, Tigre</span>
-          <span class="normal-case tracking-normal font-normal text-ink-2">Mapa © colaboradores de OpenStreetMap</span>
-        </figcaption>
-      </figure>
-
-      <div class="lg:col-span-5">
-        <ol class="legend">
-          <li>
-            <span class="legend-n" aria-hidden="true">1</span>
-            <span>
-              <h3 class="text-2xl font-bold">Consultorio privado</h3>
-              <address class="mt-2 not-italic text-lg leading-relaxed">
+        <div class="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between lg:p-8">
+          <div class="flex gap-4">
+            <span class="icon-badge"><Icon name="pin" /></span>
+            <div>
+              <h3 class="text-xl">Consultorio privado</h3>
+              <address class="mt-1 not-italic leading-relaxed text-ink-2">
                 {OFFICE.name}<br />
                 {OFFICE.street}, {OFFICE.locality}
               </address>
-              <p class="mt-2 text-lg font-semibold">{OFFICE.hoursDisplay}</p>
-              <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" class="link mt-3 inline-block font-semibold">
-                Cómo llegar
-              </a>
-            </span>
-          </li>
-          <li>
-            <span class="legend-n" aria-hidden="true">2</span>
-            <span>
-              <h3 class="text-2xl font-bold">Teleconsulta</h3>
-              <p class="mt-2 text-lg leading-relaxed text-ink-2">
+              <p class="mt-2 flex items-center gap-2 font-semibold">
+                <Icon name="clock" size={18} />
+                {OFFICE.hoursDisplay}
+              </p>
+            </div>
+          </div>
+          <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn-line shrink-0">
+            Cómo llegar
+          </a>
+        </div>
+        <p class="px-6 pb-5 text-xs text-ink-2 lg:px-8">Mapa © colaboradores de OpenStreetMap</p>
+      </div>
+
+      <div class="flex flex-col gap-6 [perspective:1200px] lg:col-span-5">
+        <div class="card p-6 lg:p-8" data-reveal data-tilt="5">
+          <div class="flex gap-4">
+            <span class="icon-badge"><Icon name="video" /></span>
+            <div>
+              <h3 class="text-xl">Teleconsulta</h3>
+              <p class="mt-1 leading-relaxed text-ink-2">
                 Consulta por videollamada, coordinada por WhatsApp.
               </p>
               <a
@@ -74,13 +73,16 @@ import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
                 <WaIcon size={20} />
                 Pedir teleconsulta
               </a>
-            </span>
-          </li>
-          <li>
-            <span class="legend-n" aria-hidden="true">3</span>
-            <span>
-              <h3 class="text-2xl font-bold">Hospital público</h3>
-              <address class="mt-2 not-italic text-lg leading-relaxed">
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-6 lg:p-8" data-reveal data-tilt="5">
+          <div class="flex gap-4">
+            <span class="icon-badge"><Icon name="hospital" /></span>
+            <div>
+              <h3 class="text-xl">Hospital público</h3>
+              <address class="mt-1 not-italic leading-relaxed text-ink-2">
                 {HOSPITAL.name}<br />
                 {HOSPITAL.street}, {HOSPITAL.locality}
               </address>
@@ -94,10 +96,11 @@ import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
                 <WaIcon size={20} />
                 Consultar días por WhatsApp
               </a>
-            </span>
-          </li>
-        </ol>
-        <p class="mt-8 text-lg text-ink-2">
+            </div>
+          </div>
+        </div>
+
+        <p class="px-2 text-ink-2">
           Las cirugías se realizan en centros de alta complejidad de Zona Norte y
           CABA. <a href="/centros/" class="link font-semibold text-brand-5">Ver centros donde opero</a>
         </p>
@@ -107,46 +110,18 @@ import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
 </section>
 
 <style>
-  /* Rótulo del mapa: punto en la sede, línea guía y número de leyenda.
-     Coordenadas del punto calculadas sobre la imagen 720×480. */
+  /* Pin en la sede: el punto está en el centro exacto de la imagen 720×480. */
   .pin {
     position: absolute;
     left: 50%;
     top: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    background: var(--color-brand-5);
+    box-shadow: 0 0 0 5px rgb(242 237 233 / 0.9);
     pointer-events: none;
-  }
-  .pin-dot {
-    position: absolute;
-    left: -7px;
-    top: -7px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--color-brand-5);
-    box-shadow: 0 0 0 4px var(--color-brand);
-  }
-  .pin-line {
-    position: absolute;
-    left: 0;
-    top: -1px;
-    width: 72px;
-    height: 1.5px;
-    background: var(--color-brand-5);
-    transform-origin: left center;
-    transform: rotate(-30deg);
-  }
-  .pin-label {
-    position: absolute;
-    left: 58px;
-    top: -54px;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 1.5px solid var(--color-brand-5);
-    border-radius: 50%;
-    background: var(--color-brand);
-    font-weight: 700;
   }
   .map img {
     transition: transform 0.6s var(--ease-out-expo);

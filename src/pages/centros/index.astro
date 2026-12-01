@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Closing from "../../components/Home/Closing.astro";
+import Icon from "../../components/Icon.astro";
 
 const maps = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -27,7 +28,6 @@ const grupos = [
     ],
   },
 ];
-let n = 0;
 ---
 
 <Layout
@@ -39,37 +39,32 @@ let n = 0;
   ]}
 >
   <section data-section="centros">
-    <div class="mx-auto max-w-[1320px] px-5 pt-24 pb-16 lg:px-10 lg:pt-36 lg:pb-28">
-      <nav aria-label="Ruta" class="text-sm text-ink-2">
-        <ol class="flex gap-2">
-          <li><a href="/" class="link">Inicio</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">Centros</li>
-        </ol>
-      </nav>
-      <h1 class="mt-6 max-w-4xl text-[2.75rem] leading-[1] font-bold tracking-[-0.035em] lg:text-7xl">
+    <div class="mx-auto max-w-[1200px] px-5 pt-28 pb-16 lg:px-10 lg:pt-40 lg:pb-28">
+      <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-[2.5rem] leading-[1.05] tracking-[-0.03em] lg:text-6xl">
         Centros donde atiendo y opero
       </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed lg:text-xl">
+      <p class="mt-6 text-lg leading-relaxed text-ink-2 lg:text-xl">
         La consulta es en Sanatorio Las Lomas Nordelta o por teleconsulta. Las
         cirugías se realizan en estos centros de Zona Norte y CABA, según el
         procedimiento y tu cobertura.
       </p>
+      </div>
 
-      <div class="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-16">
+      <div class="mt-14 grid gap-12 lg:mt-20">
         {
           grupos.map((g) => (
             <div>
-              <h2 class="text-3xl font-bold lg:text-4xl">{g.zona}</h2>
-              <ol class="legend mt-6">
+              <h2 class="text-2xl lg:text-3xl">{g.zona}</h2>
+              <ol class="mt-6 grid gap-4 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-3">
                 {g.centros.map((c) => (
-                  <li>
-                    <span class="legend-n" aria-hidden="true">{++n}</span>
+                  <li class="card flex gap-4 p-6" data-reveal data-tilt="6">
+                    <span class="icon-badge"><Icon name="hospital" /></span>
                     <span>
-                      <span class="block text-lg font-bold">{c.name}</span>
+                      <span class="block text-lg font-semibold leading-snug">{c.name}</span>
                       <span class="block text-ink-2">{c.address}</span>
                       {c.note && <span class="mt-1 block text-sm font-semibold">{c.note}</span>}
-                      <a href={maps(`${c.name} ${c.address}`)} target="_blank" rel="noopener noreferrer" class="link mt-2 inline-block text-sm font-semibold">
+                      <a href={maps(`${c.name} ${c.address}`)} target="_blank" rel="noopener noreferrer" class="btn-line mt-4 !min-h-10 !px-4 text-sm">
                         Ver en Google Maps<span class="sr-only">: {c.name}</span>
                       </a>
                     </span>
