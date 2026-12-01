@@ -1,0 +1,157 @@
+---
+import WaIcon from "../WaIcon.astro";
+import { HOSPITAL, OFFICE, waLink, WA_MESSAGES } from "../../consts";
+---
+
+<section id="consultorio" class="below-fold border-t border-brand-5/20 bg-brand-1" data-section="consultorio">
+  <div class="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-32">
+    <h2 class="max-w-3xl text-4xl font-bold lg:text-6xl">Dónde y cuándo atiendo</h2>
+
+    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+      {/* Mapa liviano: imagen estática que abre Google Maps. Sin iframe. */}
+      <figure class="plate bg-brand p-3 lg:col-span-7 lg:p-4">
+        <a
+          href={OFFICE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map group relative block overflow-hidden"
+        >
+          <img
+            src="/mapa-nordelta.webp"
+            alt={`Mapa de Nordelta con la ubicación de ${OFFICE.shortName}, sobre ${OFFICE.street}.`}
+            width="720"
+            height="480"
+            loading="lazy"
+            decoding="async"
+            class="block aspect-[3/2] w-full object-cover"
+          />
+          <span class="pin" aria-hidden="true">
+            <span class="pin-dot"></span>
+            <span class="pin-line"></span>
+            <span class="pin-label">1</span>
+          </span>
+          <span class="absolute right-3 bottom-3 inline-flex items-center gap-2 bg-brand-5 px-3 py-2 text-sm font-bold text-brand">
+            Abrir en Google Maps
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+          </span>
+        </a>
+        <figcaption class="plate-cap mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
+          <span>Lám. VI · Nordelta, Tigre</span>
+          <span class="normal-case tracking-normal font-normal text-ink-2">Mapa © colaboradores de OpenStreetMap</span>
+        </figcaption>
+      </figure>
+
+      <div class="lg:col-span-5">
+        <ol class="legend">
+          <li>
+            <span class="legend-n" aria-hidden="true">1</span>
+            <span>
+              <h3 class="text-2xl font-bold">Consultorio privado</h3>
+              <address class="mt-2 not-italic text-lg leading-relaxed">
+                {OFFICE.name}<br />
+                {OFFICE.street}, {OFFICE.locality}
+              </address>
+              <p class="mt-2 text-lg font-semibold">{OFFICE.hoursDisplay}</p>
+              <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" class="link mt-3 inline-block font-semibold">
+                Cómo llegar
+              </a>
+            </span>
+          </li>
+          <li>
+            <span class="legend-n" aria-hidden="true">2</span>
+            <span>
+              <h3 class="text-2xl font-bold">Teleconsulta</h3>
+              <p class="mt-2 text-lg leading-relaxed text-ink-2">
+                Consulta por videollamada, coordinada por WhatsApp.
+              </p>
+              <a
+                href={waLink(WA_MESSAGES.teleconsulta)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-location="consultorio-teleconsulta"
+                class="btn-line mt-4"
+              >
+                <WaIcon size={20} />
+                Pedir teleconsulta
+              </a>
+            </span>
+          </li>
+          <li>
+            <span class="legend-n" aria-hidden="true">3</span>
+            <span>
+              <h3 class="text-2xl font-bold">Hospital público</h3>
+              <address class="mt-2 not-italic text-lg leading-relaxed">
+                {HOSPITAL.name}<br />
+                {HOSPITAL.street}, {HOSPITAL.locality}
+              </address>
+              <a
+                href={waLink(WA_MESSAGES.hospital)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-location="consultorio-hospital"
+                class="btn-line mt-4"
+              >
+                <WaIcon size={20} />
+                Consultar días por WhatsApp
+              </a>
+            </span>
+          </li>
+        </ol>
+        <p class="mt-8 text-lg text-ink-2">
+          Las cirugías se realizan en centros de alta complejidad de Zona Norte y
+          CABA. <a href="/centros/" class="link font-semibold text-brand-5">Ver centros donde opero</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Rótulo del mapa: punto en la sede, línea guía y número de leyenda.
+     Coordenadas del punto calculadas sobre la imagen 720×480. */
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+  }
+  .pin-dot {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-brand-5);
+    box-shadow: 0 0 0 4px var(--color-brand);
+  }
+  .pin-line {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 72px;
+    height: 1.5px;
+    background: var(--color-brand-5);
+    transform-origin: left center;
+    transform: rotate(-30deg);
+  }
+  .pin-label {
+    position: absolute;
+    left: 58px;
+    top: -54px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--color-brand-5);
+    border-radius: 50%;
+    background: var(--color-brand);
+    font-weight: 700;
+  }
+  .map img {
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .map:hover img {
+    transform: scale(1.02);
+  }
+</style>

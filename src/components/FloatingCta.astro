@@ -1,0 +1,65 @@
+---
+import WaIcon from "./WaIcon.astro";
+import { waLink, WA_MESSAGES } from "../consts";
+---
+
+{/*
+  CTA flotante, solo en celular. Se esconde mientras está a la vista un bloque
+  con `data-hide-float` (el hero y el cierre ya tienen su propio botón).
+*/}
+<div id="floating-cta" class="floating-cta lg:hidden" data-hidden="true">
+  <a
+    href={waLink(WA_MESSAGES.turno)}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-location="flotante"
+    class="btn-primary w-full"
+    tabindex="-1"
+  >
+    <WaIcon />
+    Pedir turno por WhatsApp
+  </a>
+</div>
+
+<style>
+  .floating-cta {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 900;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--color-brand);
+    border-top: 1px solid color-mix(in srgb, var(--color-brand-5) 22%, transparent);
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .floating-cta[data-hidden="true"] {
+    transform: translateY(110%);
+  }
+</style>
+
+<script>
+  const bar = document.getElementById("floating-cta")!;
+  const link = bar.querySelector("a")!;
+  const zones = document.querySelectorAll("[data-hide-float]");
+  const visible = new Set<Element>();
+
+  const sync = () => {
+    const hide = visible.size > 0;
+    bar.dataset.hidden = String(hide);
+    link.tabIndex = hide ? -1 : 0;
+    bar.toggleAttribute("inert", hide);
+  };
+
+  if (zones.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      sync();
+    });
+    zones.forEach((z) => io.observe(z));
+  } else {
+    bar.dataset.hidden = "false";
+    link.tabIndex = 0;
+  }
+</script>

@@ -1,97 +1,62 @@
 ---
-import { CONTACT, CREDENTIALS, OFFICE, waLink } from "../../consts";
+import Logo from "../Logo.astro";
+import { CONTACT, CREDENTIALS, OFFICE, SITE, waLink, WA_MESSAGES } from "../../consts";
 
 const links = [
-  { href: "/#home", label: "Inicio" },
-  { href: "/#sobre-mi", label: "Sobre mí" },
-  { href: "/cirugia-bariatrica", label: "Cirugía bariátrica" },
-  { href: "/cirugia-general", label: "Cirugía general" },
-  { href: "/cirugia-percutanea", label: "Cirugía percutánea" },
-  { href: "/centros", label: "Centros" },
-  { href: "/#preguntas-frecuentes", label: "Preguntas frecuentes" },
-  { href: "/#contact", label: "Contacto" },
+  { href: "/cirugia-bariatrica/", label: "Cirugía bariátrica" },
+  { href: "/cirugia-general/", label: "Cirugía general" },
+  { href: "/cirugia-percutanea/", label: "Cirugía percutánea" },
+  { href: "/centros/", label: "Centros donde opera" },
+  { href: "/#preguntas", label: "Preguntas frecuentes" },
 ];
 ---
 
-<footer class="bg-brand py-12 px-6 border-t border-brand-5/10">
-  <div
-    class="max-w-6xl mx-auto grid gap-10 md:grid-cols-3 text-center md:text-left"
-  >
-    <div class="flex flex-col items-center md:items-start">
-      <a href="/" title="Dra. Pamela J. Fernandez" class="mb-4">
-        <img
-          src="/logo.svg"
-          alt="Dra. Pamela J. Fernandez - Cirujana General y Bariátrica"
-          class="h-10 w-auto"
-          loading="lazy"
-          width="180"
-          height="40"
-        />
-      </a>
-      <p class="text-brand-5 text-sm max-w-xs">
-        Especialista en Cirugía General, Bariátrica y Percutánea.
+<footer class="bg-brand pb-24 lg:pb-0" data-section="footer">
+  <div class="mx-auto grid max-w-[1320px] gap-10 px-5 py-16 lg:grid-cols-12 lg:px-10">
+    <div class="lg:col-span-5">
+      <Logo size="lg" />
+      <p class="mt-5 max-w-sm leading-relaxed">
+        Dra. {SITE.legalName}. Cirujana general, bariátrica y percutánea.
       </p>
-      <p class="text-brand-5/70 text-xs mt-2">
+      <p class="mt-2 font-semibold tabular-nums">
         MN {CREDENTIALS.mn} · MP {CREDENTIALS.mp}
       </p>
     </div>
 
-    <nav
-      class="flex flex-col gap-2 text-brand-5 font-bold uppercase text-xs items-center md:items-start"
-      aria-label="Navegación secundaria"
-    >
-      {
-        links.map((link) => (
-          <a href={link.href} class="hover:text-brand-4 transition-colors">
-            {link.label}
-          </a>
-        ))
-      }
+    <nav class="lg:col-span-3" aria-label="Secundaria">
+      <h2 class="plate-cap text-ink-2">Especialidades y más</h2>
+      <ul class="mt-4 flex flex-col gap-2.5">
+        {links.map((l) => <li><a href={l.href} class="link">{l.label}</a></li>)}
+      </ul>
     </nav>
 
-    {/* NAP (nombre, dirección, teléfono) consistente con el perfil de Google:
-        es una señal directa de SEO local. */}
-    <address class="not-italic flex flex-col gap-2 text-sm text-brand-5">
-      <p class="font-bold uppercase text-xs tracking-widest">Consultorio</p>
-      <p>{OFFICE.street}, {OFFICE.locality}, {OFFICE.region}</p>
-      <p class="text-brand-5/70">{OFFICE.hoursDisplay}</p>
-      <a
-        href={`tel:${CONTACT.phone}`}
-        data-track-label="footer-telefono"
-        class="font-bold hover:text-brand-4 transition-colors"
-      >
-        {CONTACT.phoneDisplay}
-      </a>
-      <a
-        href={waLink("footer")}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-label="footer-whatsapp"
-        class="font-bold hover:text-brand-4 transition-colors"
-      >
-        WhatsApp
-      </a>
-    </address>
+    <div class="lg:col-span-4">
+      <h2 class="plate-cap text-ink-2">Consultorio</h2>
+      <address class="mt-4 not-italic leading-relaxed">
+        {OFFICE.name}<br />
+        {OFFICE.street}, {OFFICE.locality}, {OFFICE.region}<br />
+        {OFFICE.hoursDisplay} · Teleconsulta
+      </address>
+      <p class="mt-4">
+        Turnos por WhatsApp:
+        <a
+          href={waLink(WA_MESSAGES.turno)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-location="footer"
+          class="link font-bold tabular-nums"
+        >
+          {CONTACT.phoneDisplay}
+        </a>
+      </p>
+    </div>
   </div>
 
-  <div
-    class="max-w-6xl mx-auto mt-10 pt-8 border-t border-brand-5/10 flex flex-col md:flex-row justify-between items-center gap-4"
-  >
-    <div class="text-center md:text-left text-[10px] md:text-xs text-brand-5">
-      © {new Date().getFullYear()} Dra. Pamela J. Fernandez. Todos los derechos reservados.
-    </div>
-
-    <p class="text-[10px] md:text-xs text-brand-5">
-      Diseño y Desarrollo por
-      <a
-        href="https://justdarian.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Just Darian - Desarrollo Web"
-        class="font-semibold text-brand-5 hover:text-brand-4 transition-colors"
-      >
-        justdarian.com
-      </a>
+  <div class="mx-auto flex max-w-[1320px] flex-col gap-2 border-t border-brand-5/20 px-5 py-6 text-sm text-ink-2 sm:flex-row sm:justify-between lg:px-10">
+    <p>© {new Date().getFullYear()} {SITE.name}</p>
+    <p>
+      Diseño y desarrollo:
+      <a href="https://justdarian.com" target="_blank" rel="noopener noreferrer" class="link">justdarian.com</a>
     </p>
   </div>
 </footer>

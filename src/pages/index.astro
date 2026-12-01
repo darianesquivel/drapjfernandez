@@ -1,21 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Home/Hero.astro";
-import AboutMe from "../components/Home/AboutMe.astro";
-import Contact from "../components/Home/Contact.astro";
-import TreatmentsSection from "../components/Home/TreatmentsSection.astro";
-import ProcessSection from "../components/Home/ProcessSection.astro";
-import PracticeLocationsSection from "../components/Home/PracticeLocationsSection.astro";
+import Specialties from "../components/Home/Specialties.astro";
+import About from "../components/Home/About.astro";
+import FirstVisit from "../components/Home/FirstVisit.astro";
+import Location from "../components/Home/Location.astro";
 import FaqSection from "../components/Home/FaqSection.astro";
+import Closing from "../components/Home/Closing.astro";
 import { FAQ } from "../data/faq";
 ---
 
 <Layout faq={FAQ}>
   <Hero />
-  <AboutMe />
-  <TreatmentsSection />
-  <ProcessSection />
-  <PracticeLocationsSection />
+  <Specialties />
+  <About />
+  <FirstVisit />
+  <Location />
   <FaqSection />
-  <Contact />
+  <Closing />
 </Layout>

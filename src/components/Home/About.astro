@@ -1,0 +1,68 @@
+---
+import { CREDENTIALS, HOSPITAL, OFFICE } from "../../consts";
+
+const formacion = [
+  { titulo: "Médica", lugar: "Universidad de Buenos Aires (UBA)" },
+  {
+    titulo: "Residencia en Cirugía General",
+    lugar: 'Hospital Interzonal General de Agudos “Eva Perón” (ex Castex)',
+  },
+  {
+    titulo: "Fellowship en Cirugía Bariátrica",
+    lugar: "Hospital de Clínicas José de San Martín (UBA)",
+  },
+  {
+    titulo: "Diplomatura en Radiología Intervencionista",
+    lugar: "Universidad del Salvador (USAL)",
+  },
+];
+---
+
+<section id="sobre-mi" class="below-fold bg-brand-1" data-section="sobre-mi">
+  <div class="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-32">
+    <div class="lg:col-span-5">
+      <h2 class="text-4xl font-bold lg:text-6xl">Sobre mí</h2>
+      <p class="mt-6 text-xl leading-relaxed">
+        Soy cirujana general, con formación en cirugía bariátrica y en
+        procedimientos percutáneos guiados por imagen.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2">
+        Atiendo en consultorio privado en {OFFICE.shortName} y en el {HOSPITAL.shortName},
+        y opero en centros de Zona Norte y CABA. En cirugía bariátrica trabajo
+        con el equipo interdisciplinario
+        <a href="https://bariatricaintegral.com/" target="_blank" rel="noopener noreferrer" class="link font-semibold text-brand-5">Bariátrica Integral</a>.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2">
+        Mi objetivo es que salgas de cada consulta entendiendo tu caso, tus
+        opciones y los próximos pasos.
+      </p>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <div class="plate bg-brand p-6 lg:p-8">
+        <p class="plate-cap flex justify-between gap-4 border-b border-brand-5/25 pb-3">
+          <span>Lám. V</span><span>Formación y matrícula</span>
+        </p>
+        <dl class="mt-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-brand-5/25 py-5">
+            <dt class="font-bold">Dra. Pamela Judith Fernandez</dt>
+            <dd class="font-semibold tabular-nums">MN {CREDENTIALS.mn} · MP {CREDENTIALS.mp}</dd>
+          </div>
+        </dl>
+        <ol class="legend mt-6 !border-t-0">
+          {
+            formacion.map((f, i) => (
+              <li>
+                <span class="legend-n" aria-hidden="true">{i + 1}</span>
+                <span>
+                  <strong class="block font-bold">{f.titulo}</strong>
+                  <span class="text-ink-2">{f.lugar}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

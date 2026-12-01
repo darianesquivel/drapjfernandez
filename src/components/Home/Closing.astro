@@ -1,0 +1,56 @@
+---
+import WaIcon from "../WaIcon.astro";
+import { OFFICE, waLink, WA_MESSAGES } from "../../consts";
+
+interface Props {
+  title?: string;
+  text?: string;
+  location?: string;
+}
+const {
+  title = "Pedí tu turno",
+  text = `Consulta presencial en ${OFFICE.shortName}, ${OFFICE.hoursDisplay.toLowerCase()}, o teleconsulta. Te respondemos por WhatsApp.`,
+  location = "cierre",
+} = Astro.props;
+---
+
+<section id="turno" class="on-ink bg-brand-5 text-brand" data-section={location} data-hide-float>
+  <div class="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 lg:grid-cols-12 lg:items-end lg:gap-16 lg:px-10 lg:py-28">
+    <div class="lg:col-span-7">
+      <h2 class="text-5xl font-bold lg:text-7xl">{title}</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-brand-1 lg:text-xl">{text}</p>
+    </div>
+    <div class="flex flex-col gap-4 lg:col-span-5 lg:items-start">
+      <a
+        href={waLink(WA_MESSAGES.turno)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-location={location}
+        class="closing-btn btn-primary w-full sm:w-auto"
+      >
+        <WaIcon />
+        Pedir turno por WhatsApp
+      </a>
+      <a
+        href={waLink(WA_MESSAGES.cobertura)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-location={`${location}-cobertura`}
+        class="link font-semibold"
+      >
+        Consultar por mi obra social o prepaga
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Sobre tinta, el acento se invierte: botón papel con texto tinta. */
+  .closing-btn {
+    background: var(--color-brand);
+    color: var(--color-brand-5);
+  }
+  .closing-btn:hover {
+    background: var(--color-brand-2);
+  }
+</style>

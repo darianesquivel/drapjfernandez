@@ -5,6 +5,7 @@ import {
   OFFICE,
   CREDENTIALS,
   AREAS_SERVED,
+  HOSPITAL,
 } from "../../consts";
 
 interface Props {
@@ -21,13 +22,18 @@ const physician = {
   "@type": "Physician",
   "@id": physicianId,
   name: SITE.name,
-  alternateName: "Dra. Pamela Fernández",
-  url: SITE.url,
+  alternateName: ["Pamela Judith Fernandez", "Dra. Pamela Fernandez"],
+  url: `${SITE.url}/`,
   image: `${SITE.url}/hero-image.webp`,
-  logo: `${SITE.url}/logo.svg`,
+  logo: `${SITE.url}/icon-512.png`,
   telephone: CONTACT.phone,
   description: SITE.defaultDescription,
-  medicalSpecialty: ["Surgical", "Gastroenterologic"],
+  medicalSpecialty: [
+    "https://schema.org/Surgical",
+    "https://schema.org/Gastroenterologic",
+  ],
+  knowsLanguage: "es",
+  // Sin `sameAs`: la doctora no tiene redes ni perfiles públicos verificados.
   address: {
     "@type": "PostalAddress",
     streetAddress: OFFICE.street,
@@ -42,6 +48,30 @@ const physician = {
     longitude: OFFICE.lng,
   },
   hasMap: OFFICE.mapsUrl,
+  hospitalAffiliation: [
+    {
+      "@type": "Hospital",
+      name: OFFICE.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: OFFICE.street,
+        addressLocality: OFFICE.locality,
+        addressRegion: OFFICE.region,
+        addressCountry: OFFICE.country,
+      },
+    },
+    {
+      "@type": "Hospital",
+      name: HOSPITAL.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: HOSPITAL.street,
+        addressLocality: HOSPITAL.locality,
+        addressRegion: HOSPITAL.region,
+        addressCountry: "AR",
+      },
+    },
+  ],
   openingHoursSpecification: OFFICE.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: h.days,
@@ -65,17 +95,17 @@ const physician = {
     {
       "@type": "MedicalProcedure",
       name: "Cirugía bariátrica",
-      url: `${SITE.url}/cirugia-bariatrica`,
+      url: `${SITE.url}/cirugia-bariatrica/`,
     },
     {
       "@type": "MedicalProcedure",
       name: "Cirugía general y laparoscópica",
-      url: `${SITE.url}/cirugia-general`,
+      url: `${SITE.url}/cirugia-general/`,
     },
     {
       "@type": "MedicalProcedure",
       name: "Cirugía percutánea guiada por imagen",
-      url: `${SITE.url}/cirugia-percutanea`,
+      url: `${SITE.url}/cirugia-percutanea/`,
     },
   ],
 };
@@ -84,7 +114,7 @@ const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE.url}/#website`,
-  url: SITE.url,
+  url: `${SITE.url}/`,
   name: SITE.name,
   inLanguage: "es-AR",
   publisher: { "@id": physicianId },

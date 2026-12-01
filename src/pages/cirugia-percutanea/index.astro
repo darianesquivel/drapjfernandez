@@ -1,160 +1,40 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import PageCta from "../../components/PageCta.astro";
+import SpecialtyPage from "../../components/SpecialtyPage.astro";
 ---
 
-<Layout
-  title="Cirugía Percutánea Guiada por Imagen | Dra. P. Fernandez"
-  description="Biopsias, drenajes y punciones guiadas por ecografía, radiografía o tomografía. Procedimientos ambulatorios en Zona Norte y CABA."
-  breadcrumbs={[
-    { name: "Inicio", path: "/" },
-    { name: "Cirugía Percutánea", path: "/cirugia-percutanea/" },
+<SpecialtyPage
+  metaTitle="Cirugía percutánea guiada por imagen en Nordelta, Tigre | Dra. Pamela J. Fernandez"
+  metaDescription="Biopsias, drenajes y punciones guiadas por ecografía, radiografía o tomografía. Consultorio en Nordelta, Tigre, y teleconsulta. Turnos por WhatsApp."
+  path="/cirugia-percutanea/"
+  name="Cirugía percutánea"
+  plate="IV"
+  kind="percutanea"
+  figure="Esquema de un corte transversal con transductor, aguja y lesión objetivo."
+  h1="Cirugía percutánea guiada por imagen"
+  lead="Procedimientos diagnósticos y terapéuticos que se realizan mediante una punción en la piel, con control por ecografía, radiografía o tomografía."
+  waMessage="Hola, quisiera pedir un turno con la Dra. Fernandez por un procedimiento percutáneo."
+  sections={[
+    {
+      title: "Biopsias percutáneas",
+      subtitle: "Diagnóstico guiado",
+      text: "Obtención de muestras de tejido mediante una punción guiada por imagen, para el diagnóstico de distintas patologías. Suele ser un procedimiento ambulatorio y, en muchos casos, evita una cirugía diagnóstica.",
+    },
+    {
+      title: "Drenajes percutáneos",
+      text: "Colocación de un catéter mediante punción para tratar colecciones líquidas, abscesos o complicaciones postoperatorias. En muchos casos evita una nueva cirugía abierta.",
+    },
+    {
+      title: "Punciones diagnósticas",
+      subtitle: "Procedimientos ambulatorios",
+      text: "Punciones con fines diagnósticos o terapéuticos en distintas localizaciones, siempre bajo control por imágenes.",
+    },
+    {
+      title: "Intervencionismo guiado",
+      text: "Intervenciones con apoyo de ecografía y radiología. Pueden ser una alternativa menos invasiva para pacientes en los que, por su condición clínica, conviene evitar una cirugía mayor.",
+    },
   ]}
->
-  <section class="md:pt-40 pt-25 bg-brand">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h1
-        data-aos="fade-up"
-        class="text-4xl md:text-5xl font-extrabold text-brand-5 mb-6"
-      >
-        Cirugía percutánea:
-        <span class="text-brand-4"> procedimientos guiados por imagen</span>
-      </h1>
-
-      <p
-        data-aos="fade-up"
-        class="text-lg md:text-xl text-brand-5/80 leading-relaxed max-w-3xl mx-auto"
-      >
-        Tratamientos diagnósticos y terapéuticos realizados mediante punción,
-        con control ecográfico o radiológico, reduciendo el trauma quirúrgico y
-        favoreciendo una recuperación rápida y segura.
-      </p>
-    </div>
-  </section>
-
-  <section class="py-10 pb-20 bg-gradient-to-b from-brand-1 to-brand-2">
-    <div class="max-w-5xl mx-auto px-6 space-y-20">
-      <article
-        data-aos="fade-up"
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Biopsias percutáneas
-          </h2>
-          <p class="text-sm font-bold text-brand-5 uppercase tracking-wide">
-            Diagnóstico guiado
-          </p>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Obtención de muestras de tejido mediante punción, guiada por
-            ecografía, radiografía o tomografía (TC), para el diagnóstico
-            preciso de distintas patologías de forma mínimamente invasiva.
-          </p>
-          <p>
-            Es un procedimiento seguro y generalmente ambulatorio, que permite
-            evitar cirugías diagnósticas mayores en la mayoría de los casos.
-          </p>
-        </div>
-      </article>
-
-      <hr data-aos="fade-up" class="border-brand-5/20" />
-
-      <article
-        data-aos="fade-up"
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Drenajes percutáneos
-          </h2>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Colocación de catéteres de drenaje mediante punción para el
-            tratamiento de colecciones líquidas, abscesos o complicaciones
-            postoperatorias.
-          </p>
-          <p>
-            Este abordaje permite controlar infecciones y aliviar síntomas
-            rápidamente sin necesidad de reintervenciones por cirugía abierta.
-          </p>
-        </div>
-      </article>
-
-      <hr data-aos="fade-up" class="border-brand-5/20" />
-
-      <article
-        data-aos="fade-up"
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Punciones diagnósticas
-          </h2>
-          <p class="text-sm font-bold text-brand-5 uppercase tracking-wide">
-            Procedimientos ambulatorios
-          </p>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Punciones realizadas con fines diagnósticos o terapéuticos en
-            diversas localizaciones anatómicas, siempre bajo estricto control
-            por imágenes.
-          </p>
-          <p>
-            Indicadas para el alivio inmediato de síntomas, confirmación de
-            sospechas diagnósticas o control evolutivo de patologías
-            específicas.
-          </p>
-        </div>
-      </article>
-
-      <hr data-aos="fade-up" class="border-brand-5/20" />
-
-      <article
-        data-aos="fade-up"
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Intervencionismo guiado
-          </h2>
-          <p class="text-sm font-bold text-brand-5 uppercase tracking-wide">
-            Alta precisión técnica
-          </p>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Intervenciones realizadas con apoyo de ecografía y radiología,
-            garantizando los más altos estándares de precisión y seguridad para
-            el paciente.
-          </p>
-          <p>
-            Especialmente indicados en pacientes que requieren alternativas
-            menos invasivas debido a su condición clínica o comorbilidades.
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <PageCta
-    source="cirugía percutánea"
-    title="¿Necesitás una biopsia, un drenaje o una punción?"
-    text="Consultá por procedimientos ambulatorios guiados por imagen, con estudio previo y seguimiento incluido."
-  />
-</Layout>
+  closing={{
+    title: "¿Te indicaron una biopsia, un drenaje o una punción?",
+    text: "Pedí una consulta para evaluar el procedimiento con tus estudios.",
+  }}
+/>

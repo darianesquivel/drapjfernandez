@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Etching from "./Etching.astro";
+import Closing from "./Home/Closing.astro";
+import WaIcon from "./WaIcon.astro";
+import { waLink } from "../consts";
+
+export interface SpecialtySection {
+  title: string;
+  subtitle?: string;
+  text: string;
+  items?: { title: string; text: string }[];
+}
+
+interface Props {
+  metaTitle: string;
+  metaDescription: string;
+  path: string;
+  name: string;
+  plate: string;
+  kind: "bariatrica" | "general" | "percutanea";
+  figure: string;
+  h1: string;
+  lead: string;
+  sections: SpecialtySection[];
+  closing: { title: string; text: string };
+  waMessage: string;
+}
+
+const p = Astro.props;
+const location = p.path.replaceAll("/", "");
+---
+
+<Layout
+  title={p.metaTitle}
+  description={p.metaDescription}
+  breadcrumbs={[
+    { name: "Inicio", path: "/" },
+    { name: p.name, path: p.path },
+  ]}
+>
+  <section class="border-b border-brand-5/20" data-section={`${location}-hero`}>
+    <div class="mx-auto grid max-w-[1320px] gap-12 px-5 pt-24 pb-16 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:pt-36 lg:pb-24">
+      <div class="lg:col-span-7" data-hide-float>
+        <nav aria-label="Ruta" class="text-sm text-ink-2">
+          <ol class="flex gap-2">
+            <li><a href="/" class="link">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{p.name}</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 text-[2.75rem] leading-[1] font-bold tracking-[-0.035em] lg:text-7xl">
+          {p.h1}
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed lg:text-xl">{p.lead}</p>
+        <a
+          href={waLink(p.waMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-location={`${location}-hero`}
+          class="btn-primary mt-8 w-full sm:w-auto"
+        >
+          <WaIcon />
+          Pedir turno por WhatsApp
+        </a>
+      </div>
+      <figure class="plate plate-in self-start p-4 lg:col-span-5 lg:p-6">
+        <Etching kind={p.kind} title={p.figure} />
+        <figcaption class="plate-cap mt-4 flex justify-between gap-4 border-t border-brand-5/25 pt-3">
+          <span>Lám. {p.plate}</span><span>{p.name}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <slot />
+
+  <section data-section={`${location}-contenido`}>
+    <div class="mx-auto max-w-[1320px] px-5 py-16 lg:px-10 lg:py-28">
+      {
+        p.sections.map((s) => (
+          <article class="grid gap-6 border-t-[1.5px] border-brand-5 py-10 lg:grid-cols-12 lg:gap-16 lg:py-14">
+            <header class="lg:col-span-4">
+              <h2 class="text-3xl font-bold lg:text-4xl">{s.title}</h2>
+              {s.subtitle && <p class="mt-2 text-lg text-ink-2">{s.subtitle}</p>}
+            </header>
+            <div class="lg:col-span-7 lg:col-start-6">
+              <p class="max-w-[62ch] text-lg leading-relaxed">{s.text}</p>
+              {s.items && (
+                <ul class="mt-8 grid gap-8 sm:grid-cols-2">
+                  {s.items.map((it) => (
+                    <li class="border-t border-brand-5/30 pt-4">
+                      <h3 class="text-xl font-bold">{it.title}</h3>
+                      <p class="mt-2 leading-relaxed text-ink-2">{it.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <Closing title={p.closing.title} text={p.closing.text} location={`${location}-cierre`} />
+</Layout>

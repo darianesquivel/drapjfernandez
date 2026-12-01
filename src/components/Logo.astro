@@ -1,0 +1,31 @@
+---
+/**
+ * Marca: monograma "PF" enmarcado como una lámina, más el nombre.
+ * `size="lg"` para el footer.
+ */
+interface Props {
+  size?: "md" | "lg";
+  class?: string;
+}
+const { size = "md", class: className = "" } = Astro.props;
+const lg = size === "lg";
+---
+
+<span class={`inline-flex items-center gap-3 ${className}`}>
+  <span
+    aria-hidden="true"
+    class={`grid place-items-center border-[1.5px] border-current font-extrabold tracking-[-0.04em] leading-none ${
+      lg ? "size-12 text-xl" : "size-10 text-[1.0625rem]"
+    }`}
+  >
+    PF
+  </span>
+  <span class="flex flex-col leading-tight">
+    <span class={`font-bold tracking-[-0.02em] ${lg ? "text-xl" : "text-[1.0625rem]"}`}>
+      Dra. Pamela J. Fernandez
+    </span>
+    <span class={`text-ink-2 ${lg ? "text-sm" : "text-[0.8125rem] lg:hidden xl:inline"}`}>
+      Cirujana general y bariátrica
+    </span>
+  </span>
+</span>

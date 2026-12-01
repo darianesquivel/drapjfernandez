@@ -1,239 +1,46 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import PageCta from "../../components/PageCta.astro";
-import { waLink } from "../../consts";
+import SpecialtyPage from "../../components/SpecialtyPage.astro";
 ---
 
-<Layout
-  title="Cirugía General y Laparoscópica | Dra. Pamela J. Fernandez"
-  description="Cirugía de vesícula, hernias inguinales, umbilicales y eventrales por laparoscopía, con seguimiento personalizado en Zona Norte y CABA."
-  breadcrumbs={[
-    { name: "Inicio", path: "/" },
-    { name: "Cirugía General", path: "/cirugia-general/" },
+<SpecialtyPage
+  metaTitle="Cirugía general y laparoscópica en Nordelta, Tigre | Dra. Pamela J. Fernandez"
+  metaDescription="Cirugía de vesícula y hernias inguinales, umbilicales e incisionales, por laparoscopía cuando está indicado. Consultorio en Nordelta, Tigre. Turnos por WhatsApp."
+  path="/cirugia-general/"
+  name="Cirugía general"
+  plate="III"
+  kind="general"
+  figure="Esquema del abdomen con hígado, vesícula, ombligo y región inguinal."
+  h1="Cirugía general y laparoscópica"
+  lead="Tratamiento quirúrgico de patologías de la vesícula, hernias y pared abdominal. Cada procedimiento se planifica según tu caso, con evaluación clínica y seguimiento antes y después de la cirugía."
+  waMessage="Hola, quisiera pedir un turno con la Dra. Fernandez por cirugía general."
+  sections={[
+    {
+      title: "Técnicas quirúrgicas",
+      text: "La técnica se elige de forma individual, según el cuadro clínico y las características de cada paciente.",
+      items: [
+        {
+          title: "Cirugía laparoscópica",
+          text: "Se realiza a través de pequeñas incisiones, con una cámara e instrumental específico. En general implica menos dolor postoperatorio y una recuperación más rápida que la cirugía abierta.",
+        },
+        {
+          title: "Cirugía abierta",
+          text: "Indicada cuando el cuadro clínico o las características del paciente requieren un abordaje convencional.",
+        },
+      ],
+    },
+    {
+      title: "Colecistectomía",
+      subtitle: "Vesícula biliar",
+      text: "Extracción de la vesícula biliar por vía laparoscópica, indicada ante cálculos biliares (litiasis) u otras patologías de la vesícula.",
+    },
+    {
+      title: "Reparación de hernias",
+      subtitle: "Pared abdominal",
+      text: "Tratamiento quirúrgico de hernias inguinales, umbilicales e incisionales (eventraciones), por técnica abierta o laparoscópica. Cuando está indicado, se coloca una malla de refuerzo.",
+    },
   ]}
->
-  <section class="md:pt-40 pt-25 bg-brand">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h1
-        data-aos="fade-up"
-        data-aos-delay="100"
-        class="text-4xl md:text-5xl font-extrabold text-brand-5 mb-6"
-      >
-        Cirugía general y laparoscópica
-        <span class="text-brand-4"> con criterio médico</span>
-      </h1>
-
-      <p
-        data-aos="fade-up"
-        data-aos-delay="200"
-        class="text-lg md:text-xl text-brand-5/80 leading-relaxed max-w-3xl mx-auto"
-      >
-        Abordaje quirúrgico de patologías frecuentes y complejas, con técnicas
-        actualizadas, mínima invasión y seguimiento personalizado liderado por
-        la Dra. Pamela J. Fernandez.
-      </p>
-    </div>
-  </section>
-
-  <section class="py-10 relative bg-brand overflow-hidden">
-    <img
-      src="/wave1.svg"
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-      class="absolute top-0 left-0 w-full h-full object-cover"
-    />
-
-    <div class="relative max-w-6xl mx-auto px-6 space-y-16 z-10">
-      <div class="flex flex-col items-center gap-8">
-        <h2
-          data-aos="fade-up"
-          data-aos-delay="300"
-          class="text-3xl md:text-4xl font-bold text-brand-5 text-center"
-        >
-          Cirugía <span class="text-brand-4">adaptada</span> a cada paciente
-        </h2>
-
-        <p
-          data-aos="fade-up"
-          data-aos-delay="400"
-          class="text-lg text-center text-brand-5/80 leading-relaxed max-w-4xl"
-        >
-          La cirugía general permite abordar múltiples patologías mediante
-          diferentes técnicas quirúrgicas, seleccionadas de forma individual
-          según cada caso clínico y las necesidades del paciente.
-        </p>
-      </div>
-
-      <div
-        class="grid grid-cols-1 lg:grid-cols-2 gap-10"
-      >
-        <article
-          data-aos="fade-up"
-          data-aos-delay="300"
-          class="rounded-3xl bg-white p-8 shadow-sm space-y-5 border border-gray-100 flex flex-col items-center lg:items-start text-center lg:text-left"
-        >
-          <h3 class="text-2xl font-bold text-brand-5">
-            Cirugía laparoscópica
-          </h3>
-
-          <p class="text-brand-5/80 leading-relaxed">
-            Técnica de mínima invasión que se realiza a través de pequeñas
-            incisiones, utilizando una cámara y material quirúrgico específico
-            para abordar la patología de forma precisa.
-          </p>
-
-          <div
-            class="w-full flex justify-center lg:justify-start"
-          >
-            <ul class="space-y-2 text-brand-5/80 font-medium text-left">
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Menor impacto quirúrgico
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Disminución del dolor postoperatorio
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Menor tiempo de internación
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Recuperación más rápida
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <article
-          data-aos="fade-up"
-          data-aos-delay="300"
-          class="rounded-3xl bg-white p-8 shadow-sm space-y-5 border border-gray-100 flex flex-col items-center lg:items-start text-center lg:text-left"
-        >
-          <h3 class="text-2xl font-bold text-brand-5">Cirugía abierta</h3>
-
-          <p class="text-brand-5/80 leading-relaxed">
-            Indicada en situaciones que requieren un abordaje quirúrgico
-            convencional, ya sea por la complejidad del cuadro clínico o por
-            características particulares del paciente.
-          </p>
-
-          <div
-            class="w-full flex justify-center lg:justify-start"
-          >
-            <ul class="space-y-2 text-brand-5/80 font-medium text-left">
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Abordaje directo y seguro
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Indicada en cuadros complejos
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Precisión técnica y control quirúrgico
-              </li>
-              <li class="flex gap-2">
-                <span class="text-brand-4" aria-hidden="true">•</span> Mismo enfoque de cuidado integral
-              </li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <div
-        data-aos="fade-up"
-        class="text-center text-brand-5/80 leading-relaxed max-w-3xl mx-auto"
-      >
-        <p>
-          Cada procedimiento se planifica de manera individual, con evaluación
-          clínica completa y seguimiento en el pre y postoperatorio, priorizando
-          siempre la seguridad y los mejores resultados funcionales.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-10 pb-20 bg-gradient-to-b from-brand-2 to-brand-1">
-    <div data-aos="fade-up" class="max-w-5xl mx-auto px-6 space-y-20">
-      <article
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Colecistectomía
-          </h2>
-          <p class="text-brand-5 text-sm font-bold uppercase tracking-wider">
-            Vesícula biliar
-          </p>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Extracción de la vesícula biliar mediante técnica laparoscópica,
-            indicada en pacientes con cálculos biliares (litiasis) u otras
-            patologías vesiculares.
-          </p>
-          <p>
-            Procedimiento mínimamente invasivo que permite una recuperación
-            rápida y menor impacto postoperatorio.
-          </p>
-        </div>
-      </article>
-
-      <hr class="border-brand-5/30" />
-
-      <article
-        class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center lg:items-start text-center lg:text-left"
-      >
-        <header>
-          <h2 class="text-2xl md:text-3xl font-bold text-brand-5 mb-2">
-            Reparación de hernias
-          </h2>
-          <p class="text-brand-5 text-sm font-bold uppercase tracking-wider">
-            Pared abdominal
-          </p>
-        </header>
-
-        <div
-          class="lg:col-span-2 text-brand-5/80 leading-relaxed space-y-4"
-        >
-          <p>
-            Tratamiento quirúrgico de hernias inguinales, umbilicales e
-            incisionales mediante técnicas abiertas o laparoscópicas.
-          </p>
-          <p>
-            Se utilizan mallas de refuerzo de última generación cuando está
-            indicado, optimizando los resultados y reduciendo significativamente
-            el riesgo de recurrencia.
-          </p>
-        </div>
-      </article>
-      <div class="flex justify-center">
-        <a
-          href={waLink("cirugía general - más tratamientos")}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Solicitar turno por WhatsApp con la Dra. Pamela J. Fernandez"
-          aria-label="Solicitar un turno médico vía WhatsApp"
-          data-track-label="general-mas-tratamientos"
-          class="inline-flex items-center gap-3
-                 bg-brand-4 text-white
-                 font-bold text-sm px-6 py-2
-                 rounded-full
-                 transition-all duration-300
-                 hover:scale-[1.04] hover:shadow-xl
-                 hover:bg-brand-5
-                 active:scale-105 shadow-lg"
-        >
-          Consultar más tratamientos
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <PageCta
-    source="cirugía general"
-    title="¿Tenés que operarte de vesícula o una hernia?"
-    text="Agendá una consulta para evaluar tu caso y conocer el abordaje mínimamente invasivo más indicado."
-  />
-</Layout>
+  closing={{
+    title: "¿Tenés que operarte de vesícula o de una hernia?",
+    text: "Pedí una consulta para evaluar tu caso y conocer qué abordaje está indicado.",
+  }}
+/>

@@ -1,63 +1,72 @@
 ---
 import { FAQ } from "../../data/faq";
-import { waLink } from "../../consts";
+import { waLink, WA_MESSAGES } from "../../consts";
 ---
 
-<section
-  id="preguntas-frecuentes"
-  class="relative py-20 lg:py-28 bg-gradient-to-b from-brand to-brand-1"
->
-  <div class="max-w-3xl mx-auto px-6 flex flex-col gap-10">
-    <div class="text-center flex flex-col gap-4">
-      <h2
-        data-aos="fade-up"
-        class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-5"
-      >
-        Preguntas frecuentes
-      </h2>
-      <p data-aos="fade-up" data-aos-delay="100" class="text-brand-5/70 text-lg">
-        Las dudas que más nos llegan antes de la primera consulta.
+<section id="preguntas" class="below-fold" data-section="preguntas">
+  <div class="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-32">
+    <div class="lg:col-span-4">
+      <h2 class="text-4xl font-bold lg:text-6xl">Preguntas frecuentes</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink-2">
+        ¿Tu pregunta no está acá?
+        <a
+          href={waLink(WA_MESSAGES.consulta)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-location="preguntas"
+          class="link font-semibold text-brand-5"
+        >
+          Escribinos por WhatsApp
+        </a>
       </p>
     </div>
 
-    <div class="flex flex-col gap-3" data-aos="fade-up" data-aos-delay="200">
+    <div class="border-t-[1.5px] border-brand-5 lg:col-span-7 lg:col-start-6">
       {
         FAQ.map((item) => (
-          <details class="group bg-brand rounded-2xl border border-brand-5/10 overflow-hidden">
-            <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4 font-bold text-brand-5 hover:bg-brand-2/30 transition-colors">
-              <h3 class="text-base md:text-lg font-bold">{item.q}</h3>
-              <span
-                aria-hidden="true"
-                class="shrink-0 text-2xl leading-none text-brand-4 transition-transform duration-300 group-open:rotate-45"
-              >
-                +
-              </span>
+          <details class="faq group border-b border-brand-5/25">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-bold lg:text-xl">
+              <span>{item.q}</span>
+              <span class="faq-icon mt-1.5" aria-hidden="true" />
             </summary>
-            <p class="px-6 pb-6 text-brand-5/80 leading-relaxed">{item.a}</p>
+            <p class="max-w-[62ch] pb-6 text-lg leading-relaxed text-ink-2">{item.a}</p>
           </details>
         ))
       }
     </div>
-
-    <p class="text-center text-brand-5/70">
-      ¿Tu pregunta no está acá?{" "}
-      <a
-        href={waLink("preguntas frecuentes")}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-label="faq-whatsapp"
-        class="font-bold text-brand-4 underline underline-offset-4 hover:text-brand-5 transition-colors"
-      >
-        Escribinos por WhatsApp
-      </a>
-      .
-    </p>
   </div>
 </section>
 
 <style>
-  /* Safari muestra su propio triángulo en <summary> si no se lo desactiva. */
   summary::-webkit-details-marker {
     display: none;
+  }
+  summary:hover span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .faq-icon {
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7.25px;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  details[open] .faq-icon::after {
+    transform: rotate(0deg);
   }
 </style>

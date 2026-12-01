@@ -1,98 +1,248 @@
 @import "tailwindcss";
 
-/* COLORS */
+/*
+ * Schibsted Grotesk (OFL), variable 400–900, recortada a latín con fontTools.
+ * Un solo archivo sirve todos los pesos.
+ */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201E, U+2022,
+    U+2026, U+20AC, U+2190, U+2192;
+}
+
+/* Fallback métrico: reduce el salto de layout mientras carga la fuente. */
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 97%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --color-brand: #f2ede9;
-  --color-brand-1: #eae1da;
-  --color-brand-2: #dbc2a9;
-  --color-brand-3: #ac8c6e;
-  --color-brand-4: #86674b;
-  --color-brand-5: #533c27;
+  /* Paleta de marca (obligatoria). */
+  --color-brand: #f2ede9; /* papel */
+  --color-brand-1: #eae1da; /* lámina */
+  --color-brand-2: #dbc2a9; /* arena */
+  --color-brand-3: #ac8c6e; /* trama clara: solo líneas, nunca texto */
+  --color-brand-4: #86674b; /* trama: líneas y texto grande */
+  --color-brand-5: #533c27; /* tinta */
+  /* Tinta secundaria derivada de la paleta: 6:1 sobre papel (AA). */
+  --color-ink-2: #6e5440;
 
-  /* El layout fue diseñado con un corte en 1000px, no en el 1024px por
-     defecto de Tailwind. Se redefine acá para poder usar `lg:` en todo el
-     markup en lugar de repetir la media query a mano. */
-  --breakpoint-lg: 1000px;
+  --font-sans: "Schibsted Grotesk", "Schibsted Fallback", system-ui, sans-serif;
+
+  --breakpoint-lg: 62.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html {
-  scrollbar-gutter: stable;
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "lnum";
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-brand);
+    color: var(--color-brand-5);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand-5);
+    color: var(--color-brand);
+  }
+
+  /* Foco visible con la tinta de la marca. */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-5);
+    outline-offset: 3px;
+  }
+  /* Sobre fondos de tinta el foco pasa a papel. */
+  :where(.on-ink) :where(a, button, summary):focus-visible {
+    outline-color: var(--color-brand);
+  }
+
+  :target {
+    scroll-margin-top: 5.5rem;
+  }
+
+  html {
+    scrollbar-color: var(--color-brand-4) var(--color-brand-1);
+  }
 }
 
-/* Foco visible y consistente en todo el sitio (accesibilidad de teclado). */
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-5);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+@layer components {
+  /* Filete de lámina: marco fino de tinta. */
+  .plate {
+    border: 1.5px solid var(--color-brand-5);
+    background: var(--color-brand-1);
+  }
 
-/* Ancla de scroll: compensa el header fijo al saltar a #secciones. */
-:target {
-  scroll-margin-top: 6rem;
+  /* Pie de lámina: número y rótulo en versalitas. */
+  .plate-cap {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Leyenda numerada: filas con filete, número tabular. */
+  .legend {
+    border-top: 1.5px solid var(--color-brand-5);
+  }
+  .legend > * {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brand-5) 25%, transparent);
+  }
+  .legend-n {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Botón principal: el único acento relleno del sitio. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    background: var(--color-brand-5);
+    color: var(--color-brand);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .btn-primary:hover {
+    background: #3f2d1d;
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  /* Botón secundario: contorno de tinta. */
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 1.5px solid currentColor;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-line:hover {
+    background: var(--color-brand-5);
+    color: var(--color-brand);
+  }
+  .on-ink .btn-line:hover {
+    background: var(--color-brand);
+    color: var(--color-brand-5);
+  }
+
+  /* Link de texto con subrayado de la marca. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Secciones bajo el pliegue: el navegador saltea su render hasta acercarse.
+     Nunca en secciones con hijos position: fixed. */
+  .below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
 }
 
 /*
- * REVEAL ON SCROLL
- * Reemplaza a la librería AOS (que se cargaba desde un CDN externo).
- * El estado oculto sólo se aplica si `js-reveal` está presente en <html>,
- * clase que agrega un script inline en el <head>. Si el JS falla o está
- * deshabilitado, el contenido queda visible en lugar de desaparecer.
+ * Movimiento: un solo momento autorado, la Lámina I. Las líneas guía se
+ * extienden con clip-path desde la foto hacia la leyenda. El texto nunca
+ * arranca transparente.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .js-reveal [data-aos] {
-    opacity: 0;
-    transition:
-      opacity 0.6s ease-out,
-      transform 0.6s ease-out;
-    will-change: opacity, transform;
+  .guide-draw {
+    animation: guide-draw 1.1s var(--ease-out-expo) 0.35s both;
+  }
+  .guide-dot {
+    animation: guide-dot 0.5s var(--ease-out-expo) 1.1s both;
+  }
+  .plate-in {
+    animation: plate-in 0.9s var(--ease-out-expo) both;
   }
 
-  .js-reveal [data-aos="fade-up"],
-  .js-reveal [data-aos="zoom-out-up"] {
-    transform: translateY(24px);
+  /* Trazado de los dibujos de láminas al entrar en pantalla. */
+  .js .etch {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.2s var(--ease-out-expo);
   }
-  .js-reveal [data-aos="fade-down"] {
-    transform: translateY(-24px);
+  .js .etch.is-visible {
+    clip-path: inset(0 0 0 0);
   }
-  .js-reveal [data-aos="fade-right"] {
-    transform: translateX(-32px);
-  }
-  .js-reveal [data-aos="fade-left"] {
-    transform: translateX(32px);
-  }
-  .js-reveal [data-aos="zoom-in"] {
-    transform: scale(0.94);
-  }
-  .js-reveal [data-aos="zoom-out-up"] {
-    transform: translateY(24px) scale(1.04);
-  }
-  .js-reveal [data-aos="flip-left"] {
-    transform: perspective(1000px) rotateY(12deg);
-  }
-  .js-reveal [data-aos="flip-right"] {
-    transform: perspective(1000px) rotateY(-12deg);
-  }
+}
 
-  .js-reveal [data-aos-delay="100"] {
-    transition-delay: 0.1s;
+@keyframes guide-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  .js-reveal [data-aos-delay="200"] {
-    transition-delay: 0.2s;
+  to {
+    clip-path: inset(0 0 0 0);
   }
-  .js-reveal [data-aos-delay="300"] {
-    transition-delay: 0.3s;
+}
+@keyframes guide-dot {
+  from {
+    transform: scale(0);
   }
-  .js-reveal [data-aos-delay="400"] {
-    transition-delay: 0.4s;
+  to {
+    transform: scale(1);
   }
-
-  .js-reveal [data-aos].is-visible {
-    opacity: 1;
+}
+@keyframes plate-in {
+  from {
+    clip-path: inset(0 0 12% 0);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
     transform: none;
   }
 }
 
-/* Respeta la preferencia del sistema: sin animaciones decorativas. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

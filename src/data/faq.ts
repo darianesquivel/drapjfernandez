@@ -7,12 +7,12 @@
  */
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: "¿Cómo saco un turno con la Dra. Pamela Fernández?",
-    a: "Podés solicitar tu turno por WhatsApp al 011 2880-8666 o llamando al mismo número. Te respondemos con los horarios disponibles y te indicamos qué documentación llevar a la primera consulta.",
+    q: "¿Cómo saco un turno con la Dra. Pamela Fernandez?",
+    a: "Podés pedir tu turno por WhatsApp al 11 2880-8666, para consulta presencial o teleconsulta. Te respondemos con los horarios disponibles y te indicamos qué documentación llevar a la primera consulta.",
   },
   {
-    q: "¿Dónde atiende la Dra. Fernández?",
-    a: "La atención de consultorio privado se realiza en Av. de los Lagos 6785, Nordelta, Tigre (Sanatorio Las Lomas sede Nordelta), los miércoles de 8:00 a 11:30 hs. Además atiende en el Hospital Interzonal General de Agudos \"Eva Perón\" (ex Castex), Av. Dr. Ricardo Balbín 3200, General San Martín: consultá días y horarios por WhatsApp. Las cirugías se realizan en centros de alta complejidad de Zona Norte y CABA.",
+    q: "¿Dónde atiende la Dra. Fernandez?",
+    a: "La atención de consultorio privado se realiza en Av. de los Lagos 6785, Nordelta, Tigre (Sanatorio Las Lomas sede Nordelta), los miércoles de 8:00 a 11:30. También ofrece teleconsulta. Además atiende en el Hospital Interzonal General de Agudos “Eva Perón” (ex Castex), Av. Dr. Ricardo Balbín 3200, General San Martín: consultá días y horarios por WhatsApp. Las cirugías se realizan en centros de alta complejidad de Zona Norte y CABA.",
   },
   {
     q: "¿La obra social o prepaga cubre la cirugía bariátrica?",

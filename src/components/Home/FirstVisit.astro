@@ -1,0 +1,57 @@
+---
+import WaIcon from "../WaIcon.astro";
+import { OFFICE, waLink, WA_MESSAGES } from "../../consts";
+
+const steps = [
+  {
+    title: "Escribís por WhatsApp",
+    text: `Contanos si preferís consulta presencial (${OFFICE.hoursDisplay.toLowerCase()} en Nordelta) o teleconsulta, y cuál es tu cobertura.`,
+  },
+  {
+    title: "Coordinamos el turno",
+    text: "Te respondemos con los horarios disponibles y te indicamos qué llevar a la consulta.",
+  },
+  {
+    title: "La consulta",
+    text: "Evaluamos tu historia clínica, tus estudios previos y tus objetivos. Salís sabiendo qué opciones tenés y cuál es la más indicada para tu caso.",
+  },
+  {
+    title: "Si hace falta operar",
+    text: "Se solicita el prequirúrgico y, cuando corresponde, las evaluaciones del equipo interdisciplinario. En paralelo gestionamos la documentación para tu cobertura.",
+  },
+];
+---
+
+<section id="primera-consulta" class="below-fold" data-section="primera-consulta">
+  <div class="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="text-4xl font-bold lg:text-6xl">Cómo es la primera consulta</h2>
+        <a
+          href={waLink(WA_MESSAGES.turno)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-location="primera-consulta"
+          class="btn-primary mt-8 hidden lg:inline-flex"
+        >
+          <WaIcon />
+          Pedir turno por WhatsApp
+        </a>
+      </div>
+
+      <ol class="legend lg:col-span-7 lg:col-start-6">
+        {
+          steps.map((s, i) => (
+            <li class="!grid-cols-[3rem_1fr] !py-7">
+              <span class="legend-n text-3xl leading-none" aria-hidden="true">{i + 1}</span>
+              <span>
+                <span class="block text-xl font-bold lg:text-2xl">{s.title}</span>
+                <span class="mt-2 block text-lg leading-relaxed text-ink-2">{s.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
